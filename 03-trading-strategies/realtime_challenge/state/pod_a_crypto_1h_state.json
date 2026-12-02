@@ -4,7 +4,7 @@
  "equity": 10000.0,
  "n_closed": 0,
  "n_open": 0,
- "n_skips": 10,
+ "n_skips": 11,
  "win_rate": null,
  "profit_factor": null,
  "total_pnl": 0,
@@ -13,24 +13,24 @@
  "fees_paid": 0,
  "exit_mix": {},
  "skip_reasons": {
-  "BRACKET_REFUSED": 10
+  "BRACKET_REFUSED": 11
  },
  "outcome": "NO_SIGNAL",
  "rolling_sharpe_20": null,
  "decay_alarm": null,
  "pass": {
-  "ts_utc": "2026-12-02T16:23:19+00:00",
+  "ts_utc": "2026-12-02T17:19:28+00:00",
   "venue": "kraken",
   "closed_this_pass": [],
   "opened_this_pass": [],
   "marks": {
-   "BTC": 59568.6,
-   "ETH": 1664.65,
-   "SOL": 72.01,
-   "XRP": 0.93495,
-   "DOGE": 0.0587112,
-   "ADA": 0.146505,
-   "LINK": 8.9119
+   "BTC": 59384.9,
+   "ETH": 1663.36,
+   "SOL": 72.12,
+   "XRP": 0.93425,
+   "DOGE": 0.0588509,
+   "ADA": 0.146714,
+   "LINK": 8.93087
   },
   "equity": 10000.0
  }
