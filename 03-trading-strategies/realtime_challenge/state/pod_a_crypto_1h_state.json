@@ -19,18 +19,18 @@
  "rolling_sharpe_20": null,
  "decay_alarm": null,
  "pass": {
-  "ts_utc": "2026-12-02T04:24:01+00:00",
+  "ts_utc": "2026-12-02T05:21:51+00:00",
   "venue": "kraken",
   "closed_this_pass": [],
   "opened_this_pass": [],
   "marks": {
-   "BTC": 60089.6,
-   "ETH": 1673.73,
-   "SOL": 72.72,
-   "XRP": 0.94872,
-   "DOGE": 0.0592285,
-   "ADA": 0.148404,
-   "LINK": 8.96162
+   "BTC": 60046.9,
+   "ETH": 1672.12,
+   "SOL": 72.55,
+   "XRP": 0.94751,
+   "DOGE": 0.0593025,
+   "ADA": 0.148184,
+   "LINK": 8.9617
   },
   "equity": 10000.0
  }
