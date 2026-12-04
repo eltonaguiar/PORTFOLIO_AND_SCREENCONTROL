@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-04T15:32:06.906813+00:00",
+  "generated_at": "2026-12-04T16:32:04.077741+00:00",
   "source": "results/carry_roundtrip.jsonl",
   "reference": {
     "note": "Mercury3 snapshot: 42.64 bp median round trip, n = 5, ~94% pure fees. This repo's series is a separate live measurement; not forced to match.",
     "mercury3_median_roundtrip_bps": 42.64,
     "mercury3_n": 5
   },
-  "ticks_total": 2037,
-  "ticks_ok": 2037,
+  "ticks_total": 2044,
+  "ticks_ok": 2044,
   "symbols": [
     "ADA/USDT:USDT",
     "BTC/USDT:USDT",
@@ -18,20 +18,20 @@
     "XRP/USDT:USDT"
   ],
   "roundtrip_cost_bps": {
-    "n": 2037,
-    "median": 11.1181,
+    "n": 2044,
+    "median": 11.1186,
     "min": 10.0157,
     "max": 18.8942
   },
   "carry_net_bps": {
-    "n": 2037,
-    "median": -10.7224,
+    "n": 2044,
+    "median": -10.7228,
     "min": -21.2741,
     "max": -9.0164
   },
   "funding_bps": {
-    "n": 2037,
-    "median": 0.4365,
+    "n": 2044,
+    "median": 0.4356,
     "min": -3.8584,
     "max": 1.0
   },
@@ -39,145 +39,145 @@
   "per_symbol": {
     "ADA/USDT:USDT": {
       "roundtrip_cost_bps": {
-        "n": 291,
-        "median": 16.8705,
+        "n": 292,
+        "median": 16.8728,
         "min": 16.4412,
         "max": 18.8942
       },
       "carry_net_bps": {
-        "n": 291,
-        "median": -16.5778,
+        "n": 292,
+        "median": -16.5782,
         "min": -21.2741,
         "max": -15.4412
       },
       "funding_bps": {
-        "n": 291,
-        "median": 0.2711,
+        "n": 292,
+        "median": 0.2642,
         "min": -3.8584,
         "max": 1.0
       }
     },
     "BTC/USDT:USDT": {
       "roundtrip_cost_bps": {
-        "n": 291,
+        "n": 292,
         "median": 10.0167,
         "min": 10.0157,
         "max": 12.0164
       },
       "carry_net_bps": {
-        "n": 291,
-        "median": -9.5238,
+        "n": 292,
+        "median": -9.5232,
         "min": -11.8921,
         "max": -9.0164
       },
       "funding_bps": {
-        "n": 291,
-        "median": 0.4929,
+        "n": 292,
+        "median": 0.4935,
         "min": -0.2267,
         "max": 1.0
       }
     },
     "DOGE/USDT:USDT": {
       "roundtrip_cost_bps": {
-        "n": 291,
+        "n": 292,
         "median": 11.7629,
         "min": 11.6582,
         "max": 17.4143
       },
       "carry_net_bps": {
-        "n": 291,
-        "median": -11.279,
+        "n": 292,
+        "median": -11.2788,
         "min": -17.2637,
         "max": -10.6899
       },
       "funding_bps": {
-        "n": 291,
-        "median": 0.4595,
+        "n": 292,
+        "median": 0.4639,
         "min": -0.9627,
         "max": 1.0
       }
     },
     "ETH/USDT:USDT": {
       "roundtrip_cost_bps": {
-        "n": 291,
+        "n": 292,
         "median": 10.06,
         "min": 10.0548,
         "max": 12.0586
       },
       "carry_net_bps": {
-        "n": 291,
-        "median": -9.7407,
+        "n": 292,
+        "median": -9.7418,
         "min": -11.7658,
         "max": -9.0621
       },
       "funding_bps": {
-        "n": 291,
-        "median": 0.32,
+        "n": 292,
+        "median": 0.3199,
         "min": -0.7779,
         "max": 1.0
       }
     },
     "LINK/USDT:USDT": {
       "roundtrip_cost_bps": {
-        "n": 291,
-        "median": 11.1054,
+        "n": 292,
+        "median": 11.1055,
         "min": 11.0325,
         "max": 13.1402
       },
       "carry_net_bps": {
-        "n": 291,
-        "median": -10.713,
+        "n": 292,
+        "median": -10.7139,
         "min": -13.062,
         "max": -10.0654
       },
       "funding_bps": {
-        "n": 291,
-        "median": 0.4097,
+        "n": 292,
+        "median": 0.4027,
         "min": -1.1676,
         "max": 1.0
       }
     },
     "SOL/USDT:USDT": {
       "roundtrip_cost_bps": {
-        "n": 291,
-        "median": 11.407,
+        "n": 292,
+        "median": 11.4071,
         "min": 11.2906,
         "max": 13.425
       },
       "carry_net_bps": {
-        "n": 291,
-        "median": -10.7866,
+        "n": 292,
+        "median": -10.7851,
         "min": -12.9384,
         "max": -10.3571
       },
       "funding_bps": {
-        "n": 291,
-        "median": 0.6215,
+        "n": 292,
+        "median": 0.6228,
         "min": -1.4827,
         "max": 1.0
       }
     },
     "XRP/USDT:USDT": {
       "roundtrip_cost_bps": {
-        "n": 291,
+        "n": 292,
         "median": 11.0654,
         "min": 10.9892,
         "max": 13.082
       },
       "carry_net_bps": {
-        "n": 291,
+        "n": 292,
         "median": -10.7058,
         "min": -12.525,
         "max": -10.034
       },
       "funding_bps": {
-        "n": 291,
-        "median": 0.3727,
+        "n": 292,
+        "median": 0.3718,
         "min": -1.1048,
         "max": 1.0
       }
     }
   },
   "first_ts": "2026-11-22T11:35:21.184373+00:00",
-  "last_ts": "2026-12-04T15:32:06.141877+00:00"
+  "last_ts": "2026-12-04T16:32:03.349499+00:00"
 }
