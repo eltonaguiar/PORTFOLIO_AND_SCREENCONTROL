@@ -1,0 +1,93 @@
+Peer review verdict (read this first): Your ledger hygiene and the sanitization walk are genuinely good — dropping 21 corrupted rows and checking rank stability is more than most people do. But the core results do not survive scrutiny. After correcting for selection bias, overlapping trades, outcome-based trimming, and compounding artifacts, none of your top-1/top-3 strategies is distinguishable from noise; the only family with a positive walk-forward result (ETF relative-strength) is worth pursuing, and everything else should be treated as unproven. FOREX should be killed today. Below is the detailed attack.
+
+Q1. METHODOLOGY ATTACK
+
+A. Selection and significance
+
+You rank and evaluate on the same period. "Top-1" is the maximum of a pool of ~10 eligible strategies per class. Even under the null of no skill, the best of K looks great. Concretely: for CRYPTO, best of 10 eligible strategies with per-trade t ≈ 0.9 is exactly what you'd expect from random selection. Cheapest test: compute the per-trade t-stat for each top strategy and compare against the Harvey–Liu–Zhu (2016, RFS) multiple-testing hurdle of t ≥ 3.0 for a new factor, or Bonferroni t ≥ Φ⁻¹(1−0.025/K). None of your top strategies clears even t = 2.5.
+Your robustness claim is internally false for CRYPTO. You state cumulative and mean rankings give the same top-1/top-3 "in every class." On your own table: by cumulative sum, CRYPTO #1 = momentum_breakout (+81.06%); by mean per trade, #1 = prediction_market_consensus (+0.751% vs +0.628%). The top-1 flips with the metric. Your check does not hold in the class that matters most. Test: report the ranking for sum, mean, t-stat, and deflated Sharpe; if the top-1 changes, the selection is not robust.
+No significance tests at all. Quick calcs on your numbers: crypto momentum_breakout n=129, mean +0.628% → t ≈ 0.9 (p ≈ 0.37); WR 48.1% vs 50% → binomial p ≈ 0.71. Equity donchian t ≈ 2.4 naive, but that's before clustering/multiple testing — below the 3.0 hurdle. ETF rs-breakout-scout t ≈ 2.2, WR 55.8% → p ≈ 0.28. None of these clears a standard hurdle. Test: one-sample t on per-trade returns with Newey–West or trade-date-clustered SEs; binomial test on WR; block-bootstrap CI on the mean.
+The n ≥ 30 gate is arbitrary and too weak once you account for overlap — see B. Effective independent sample is far below 30 for several "winners."
+
+B. Overlap and compounding — the biggest flaw
+
+Buckets are not "one trade at a time." prediction_market_consensus has n=79 in 9 calendar days (Dec 14–22) ≈ 8.8 closes/day. Momentum_breakout has n=129 over 179 days ≈ 0.72/day. Equity Breakout Momentum n=38 over 53 days ≈ 0.72/day. These trades overlap massively. Your sequential compounding V ← V·(1+pnl) assumes each trade was funded with 100% of the bucket's equity from start to finish — but if 8 positions are open simultaneously, the bucket was leveraged ~8× (or you're pretending capital was recycled instantly). This mechanically inflates both returns and drawdowns and is impossible to actually trade. Cheapest test: count max concurrency per bucket. If > 1, re-run the simulation with each trade sized at 1/max_concurrent, or require sequential (non-overlapping) trade sets.
+Compounding amplifies selection bias. Ranking by arithmetic sum + simulating by geometric compounding means the ranking objective and the simulated objective are different. Your own numbers show it: CRYPTO top-1 sum = +81.06%, simulated compound = +53.68%. The gap is volatility drag. Fix: rank by what you simulate (compounded growth or per-trade t-stat), not by sum.
+Sharpe on forward-filled daily marks is inflated. With ~0.7 closes/day, most days have zero return. Zero-inflation deflates daily variance and inflates Sharpe (your CRYPTO top-1: Sharpe 1.31 with an 82.7% max drawdown — those two numbers cannot both be true of a healthy strategy; the DD implies extreme skew/kurtosis, and the Sharpe is an artifact of sparse marks). And using √365 for equity/ETF that only trade ~252 days adds another bias. Fix: compute Sharpe per trade (Lo 2002, FAJ) and report the trade-count-equivalent; annualize equities with √252 and only on trading days; report DD as peak-to-trough on intra-trade marked equity, bootstrapped.
+Max drawdown definition understates true pain. Forward-filling over UTC calendar days hides intraday and intra-trade drawdowns. A 82.7% DD is a strategy-killer regardless of Sharpe: recovery from −82.7% requires +478%.
+
+C. Data and survivorship
+
+Your drop rule is outcome-based, not corruption-based. Removing rows because pnl > +50% or < −30% truncates the return distribution asymmetrically (you cut more + than −). It happens to be conservative here (the 21 removed rows were mostly positive), but you cannot claim the remaining distribution is the one you'd trade. Fix: flag corruption by a price-jump sanity ratio (e.g., |log(exit/entry)| > 100% or > 3σ for that instrument) before computing pnl; then winsorize tails at ±20% rather than deleting, and report both.
+Survivorship inside the ledger. The audit gates already killed 8 strategies and promoted none. The list you ranked is the surviving set — biases upward. Also, your "unknown" strategy (n=276, −218%) and "penny_stock_picks" (n=81, mean −12.0%/trade) and "MomentumEMA" (n=73, WR 0.0%) are not plausible trading results — they are data-integrity failures. A 0% win rate over 73 trades cannot be a real signal; it's a feed bug. That erodes confidence that the ledger is clean outside the 21 rows you found.
+The positive results are bursty/regime-specific. Breakout Momentum (equity) made all its money Mar 19–May 11; prediction_market_consensus in 9 days in December; forex_zscore_200d_fade in 17 days in December; penny stocks in 7 days. Single-window bursts are exactly what overfit looks like.
+No benchmark control. The +50–96% equity/ETF results could be net market beta in a bull regime. You have no SPY/QQQ/BTC buy-and-hold comparator for the same dates. Fix: regress bucket returns on a market factor; require alpha > 0, not raw return.
+
+D. Cost and feasibility
+
+Costs are a single fixed number per class. Real friction scales with volatility and position size; breakout entries in particular gap and slip. Your $1,000 = $5,000 identity assumes fractional units with no lot minimums — false for futures contracts, FX lots, and penny stocks. Cheapest test: rerun at 0.5× and 2× costs; if the ranking flips, you have no edge margin. Also compute breakeven cost = gross return per trade − 0. If breakeven < your modeled cost, the strategy is fragile. With crypto net edge ≈ +0.25%/trade and cost ≈ 10bp, cost is ~1/3 of gross edge — mis-specifying it flips everything.
+Equal-weight "mix" scenarios are post-hoc cherry-picks. "MIX top1 positive classes only" selects classes because they won. That's a second layer of in-sample selection and should be reported as a data-mining exercise, not a result.
+Q2. STRATEGY-BY-STRATEGY CRITIQUE
+
+CRYPTO
+
+momentum_breakout — This is time-series momentum / breakout (Donchian/Turtle family; equivalent to TSMOM, Moskowitz–Ooi–Pedersen 2012, JFE). Crypto momentum is a documented cross-sectional effect (Liu & Tsyvinski 2021, RFS; Liu–Tsyvinski–Wu 2022, JF), so the family is plausible. But your sample: n=129, t ≈ 0.9, and an 82.7% intra-period drawdown. That's a plausible family + an unproven instance. Would convince me: t > 3 on clustered SEs, positive OOS, and DD < 40%.
+prediction_market_consensus — Not a canonical premium; it's a crowd/sentiment snapshot. 79 trades in 9 days means it's a single-week regime artifact, not evidence. Worse: all its trades are inside your OOS window (Dec 14–22), so it had zero pre-Oct-1 trades and could not have been selected by your walk-forward rule — it's in-sample by construction in the WF test. Treat as accidental. Verdict: reject.
+bb-squeeze-breakout-scout (and bollinger-squeeze) — Bollinger Squeeze breakout. Popular retail construct; no peer-reviewed premium I can name with confidence. n=33, sum +4.6% — noise. Verdict: overfit/retail folklore.
+
+EQUITY
+
+donchian-stock-breakout — Donchian channel breakout, i.e., classic Turtle/trend-following (Curtis Faith, Way of the Turtle, 2007; Hurst–Ooi–Pedersen 2017, JPM). Momentum across US stocks is one of the most robust documented effects (Jegadeesh & Titman 1993; Asness–Moskowitz–Pedersen 2013). Plausible family — but t ≈ 2.4 naive, and it's selected from a pool of 17, so the effective hurdle is 3.0+. Would convince me: t > 3 with trade-date clustering, positive OOS, positive market-alpha.
+vol-contraction-scout — Squeeze/volatility-contraction pattern; maps loosely to the low-volatility anomaly (Ang–Hodrick–Xing–Zhang 2006) and volatility-managed premia (Moreira & Muir 2017), but the "scout" implementation is not a documented factor. t ≈ 1.3. Verdict: overfit.
+Breakout Momentum — Same family as donchian; duplicate count. This is effectively the same signal relabeled. Check pick-level overlap between #1 and #3 — if > 60% same names, they are one strategy and your top-3 is really top-2.
+
+ETF
+
+rs-breakout-scout — Relative-strength breakout across ETFs = cross-sectional momentum/rotation (Asness et al. 2013). This is your only OOS-positive candidate (+16.46% WF) and the family is credible. Still, t ≈ 2.2 in-sample; a single ~3-month OOS window is weak evidence. This is the one strategy I'd genuinely keep testing. Would convince me: 12+ months OOS, t > 2, alpha vs SPY > 0.
+adx-trend-scout — ADX (Wilder 1978) is a filter, not a return source; no independent premium. n=46, +12.5% in-sample, no OOS. Verdict: weak/overfit.
+rsi-divergence-scout — RSI divergence has no serious peer-reviewed support as a standalone edge. It was selected as #3 only because the other ETF strategies were negative (in-sample sum +1.46% — i.e., nothing). Verdict: noise.
+
+FOREX
+
+london-breakout-scout — Intraday London-session breakout. There is real academic work on intraday FX volatility seasonality and announcement effects (Andersen & Bollerslev 1998), but "London breakout" as a profitable rule has no credible peer-reviewed backing — it's retail folklore. Your own numbers: negative in-sample (−5.36%). It's the "best" because all 7 FOREX strategies are negative. Ranking losers is meaningless.
+Breakout Momentum (forex) — Duplicate label; also negative; small n.
+forex_zscore_200d_fade — A 200-day z-score fade is a long-horizon mean-reversion bet (PPP reversion, Rogoff 1996; currency "value," Asness et al. 2013). But PPP reversion operates over years, not 200-day windows; and a 9.1% win rate over 33 trades is not a strategy, it's a bug or an absurdly unstable oscillator. Verdict: kill.
+Q3. OPTIMIZATIONS (exact statistics and thresholds)
+Rank by per-trade t-stat with clustered standard errors, not by sum. Cluster by overlapping entry date or by week. Reject strategies with |t| < 3.0 (Harvey–Liu–Zhu hurdle) unless you formally deflate for K trials; with K=10, Bonferroni threshold ≈ 3.0.
+Deflated Sharpe (Bailey & López de Prado 2014, JPM):
+DSR = Φ( ((SR̂ − SR₀)√(N−1)) / √(1 − γ₃SR̂ + (γ₄−1)/4·SR̂²) )
+where SR₀ = √(V[SR])·[(1−γ)Φ⁻¹(1−1/K) + γΦ⁻¹(1−1/(Ke))], γ ≈ 0.5772, V[SR] ≈ (1 − γ₃SR̂ + (γ₄−1)/4·SR̂²)/(N−1). Require DSR p < 0.05.
+Probability of Backtest Overfitting (Bailey–Borwein–López de Prado–Zhu 2017, J. Comp. Finance): run CSCV with S=16 partitions on the trade-return matrix; require PBO ≤ 0.10 (reject above 0.20).
+White's reality check (2000, Econometrica) / Hansen's SPA (2005, JBES): test best-strategy-beats-benchmark with stationary bootstrap; p < 0.05.
+Effective sample size: n_eff = n / overlap_factor; require n_eff ≥ 30 and ≥ 12 calendar months of distinct coverage. Add a max-concurrency cap of 1 (or explicitly model margin).
+Shrinkage: replace raw means with James–Stein shrinkage toward the class mean: μ̂ = w·μᵢ + (1−w)·μ_class, w = τ²/(τ² + σᵢ²/n). This alone will knock most of your "winners" back toward zero.
+Bootstrap CIs on the simulation: block bootstrap (Künsch 1989; stationary bootstrap, Politis & Romano 1994) with block length ≈ median holding period. Reject if the 95% CI of CAGR includes ≤ 0, or of Sharpe includes ≤ 0. Report a bootstrap CI on max DD.
+Cost stress: rerun at 0.5×/1×/2× costs; report breakeven cost per strategy. Reject any strategy whose breakeven cost < 2× modeled cost.
+Volatility targeting (Moreira & Muir 2017): scale each bucket's exposure by σ_target/σ̂_t (σ̂_t = EWMA realized vol, ~20 days), target 15% annualized vol. This fixes the 82.7% DD problem mechanically.
+Risk-based weights instead of equal weight: inverse-vol or true risk-parity weights (Asness–Frazzini–Pedersen 2012, FAJ), with a 25% per-bucket and 40% per-class cap. Note DeMiguel–Garlappi–Uppal (2009, RFS) show 1/N is hard to beat — so the cheapest robust fix is caps, not fancy covariance.
+Correlation limits: estimate trade-level return correlations across buckets; reject adding a bucket with ρ > 0.7 to an existing bucket (your donchian/Breakout Momentum pair almost certainly violates this).
+Regime conditioning: require a strategy to be positive in ≥ 2/3 of rolling quarters, and report sub-period consistency before any promotion.
+Stops/time-stops: only test them by re-running the modified rule on raw bars — never by retroactively slapping stops on historical PnL, since stops are path-dependent and change the trade distribution.
+Q4. BETTER STRATEGIES (well-known, research-backed)
+Time-series momentum (TSMOM). Rule: for each asset, sign_t = sign(12-month past excess return); position = sign_t × (target_vol/σ_t); monthly rebalance; equal weight across assets. Why: one of the most robust cross-asset premia. Ref: Moskowitz, Ooi & Pedersen (2012), JFE 104:228–250. Data: OHLCV only (you have it). For crypto, use 30-day momentum sign, daily (Liu & Tsyvinski 2021, RFS).
+Cross-sectional momentum. Rule: rank by 12−1-month return; long top tertile, short bottom tertile; monthly. Ref: Jegadeesh & Titman (1993), JF 48:65–91; Asness, Moskowitz & Pedersen (2013), JF 68:929–985. Data: price histories per asset.
+Carry. Rule: for FX, sort currencies by 3-month forward discount; long high-carry, short low-carry. Ref: Fama (1984); Lustig, Roussanov & Verdelhan (2011), RFS 24:3731–3777; Koijen, Moskowitz, Pedersen & Vrugt (2018), JFE 127:197–225. For futures/commodities, carry = roll yield (front-minus-next futures return), the backwardation premium (Gorton & Rouwenhorst 2006, FAJ). For crypto, funding rate of perpetual swaps is the analog — mechanics documented by exchanges; academic citation for funding-rate alpha: uncertain.
+Currency value. Rule: z-score of real exchange rate vs PPP; long undervalued currencies, short overvalued. Ref: Asness et al. (2013); Menkhoff, Sarno, Schmeling & Schrimpf (2012), JF 67:681–718. Data: needs CPI/real rates — may not be in your OHLCV feed (flag availability).
+Low-volatility. Rule: sort by trailing 12-month realized vol; long the low-vol bucket. Ref: Ang, Hodrick, Xing & Zhang (2006), JF 61:259–299.
+Volatility-managed premia. Rule: scale any signal position by σ_target/σ̂_t. Ref: Moreira & Muir (2017), JF 72:1611–1644.
+Quality minus junk. Rule: composite of profitability, growth, safety, payout; long high-quality, short low-quality. Ref: Asness, Frazzini & Pedersen (2019), Review of Accounting Studies 24:34–112.
+Short-term reversal. Rule: last 1-week return negatively predicts next week; long losers, short winners weekly (Jegadeesh 1990, JF; Lehmann 1990, JPE). Works in equities; in crypto the sign/horizon is regime-dependent — test before trusting.
+Pairs trading on ETFs. Rule: nearest-neighbor pairs; z-score entry at ±2, exit at 0. Ref: Gatev, Goetzmann & Rouwenhorst (2006), RFS 19:797–827.
+Multi-asset trend-following ensemble. Rule: combine 1m/3m/12m moving-average crossovers across assets. Ref: Hurst, Ooi & Pedersen (2017), JPM 44:15–29.
+Crypto factor models. Rule: build market, size (log market cap), and 30-day momentum factor portfolios. Ref: Liu, Tsyvinski & Wu (2022), JF 77:1133–1177; Liu & Tsyvinski (2021), RFS 34:2689–2727.
+Commodity momentum. Rule: 12-month momentum of futures contracts. Ref: Erb & Harvey (2006), FAJ; Miffre & Rallis (2007), J. Banking & Finance 31:1863–1886. Data: needs front/next contract pairs.
+
+Caveat: several of your internal "scout" names look like branded versions of 1/2/5/6 above — but because the ledger is generated from your own strategy code, evaluating those strategies on your own picks is semi-circular. Any candidate from Q4 should be measured on raw OHLCV bars, not on your ledger's picks.
+
+Q5. KILL RULES (cheapest OOS tests)
+CRYPTO — momentum_breakout. Freeze the rule. Collect the next 40 closed picks from today (exclude currently open), fixed stake $100/trade. PASS iff mean net return > 0 AND one-sided t ≥ 1.3; KILL if t < 1.3 or any single trade ≤ −25%. Cheaper sequential version: SPRT with H0: mean ≤ 0 vs H1: mean ≥ +0.3% per trade, α = β = 0.10.
+EQUITY — donchian-stock-breakout. At ~1 close/week, 40 forward picks take months. Cheapest real test: replay the exact breakout scan on 15 years of free daily US equity bars (2010–2025). PASS iff annualized alpha vs SPY > 0 with t ≥ 2 AND max DD < 35%; KILL otherwise. If you insist on the live ledger: next 30 picks, PASS iff mean > +0.5% (half the in-sample 1.77%) and PF > 1.2.
+ETF — rs-breakout-scout. Replay the rule on 2010–2025 ETF bar data, or next 50 live picks. PASS iff OOS mean > +0.2% and PF > 1.1 with t ≥ 1.5; KILL otherwise. This is the only strategy that gets the benefit of the doubt — hold it to a lower bar and test it properly.
+FOREX — london-breakout-scout. Kill now. It is negative in-sample, has zero OOS trades, and its family has no credible documented edge. Confirmatory replay: 10 years of daily FX bars; require mean > 0 with t ≥ 2 over the full decade or the kill is permanent. Class-level ruling: any class whose best top-3 is negative (FOREX) is removed from the mix without further testing.
+
+Bottom line. Your data work is solid; your inference is not. The ranking is selection-on-max with no multiple-testing correction, the simulation compounds overlapping trades as if they were sequential and fully funded, the Sharpe/drawdown metrics are distorted by sparse marks, and the "stability" claims fail on your own numbers (crypto top-1 flips under mean ranking). The only thread worth pulling is ETF relative-strength. Everything else should be treated as unproven until it survives a real out-of-sample test with a statistical hurdle.

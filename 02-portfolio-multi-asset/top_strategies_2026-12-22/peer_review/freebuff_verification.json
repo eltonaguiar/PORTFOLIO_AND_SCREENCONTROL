@@ -1,0 +1,369 @@
+{
+ "input": {
+  "strategies_hub.json": {
+   "sha256": "5c148d95bfcbd7131e2735939a8098cea74944d2bd8486d94df18b3b6cda8713",
+   "matches_expected": true
+  },
+  "strategies.json": {
+   "sha256": "0b3147fba9f6f7acd3a1eaf5273629e4968db9292d228b208182dc705c99baea",
+   "matches_expected": true
+  },
+  "all_trades.json": {
+   "sha256": "c761b30b540c084ed82c04f6e159aaba770d6b80c3bc2b557a6595d5a17f1820",
+   "matches_expected": true
+  },
+  "hub_generated_at": "2026-12-22T12:39:39.124443+00:00",
+  "strategies_count": 296,
+  "trades_total": 107069,
+  "ranking_source": {
+   "BOND": "class_baseline_leaderboard.excess_pct",
+   "COMMODITY": "class_baseline_leaderboard.excess_pct",
+   "CRYPTO": "class_baseline_leaderboard.excess_pct",
+   "EQUITY": "class_baseline_leaderboard.excess_pct",
+   "ETF": "class_baseline_leaderboard.excess_pct",
+   "FOREX": "strategies.json excess_ann_pct_per_year (leaderboard has no class)",
+   "FUTURES": "class_baseline_leaderboard.excess_pct",
+   "MEMECOIN": "class_baseline_leaderboard.excess_pct",
+   "OPTIONS": "strategies.json excess_ann_pct_per_year (leaderboard has no class)",
+   "PENNY": "strategies.json excess_ann_pct_per_year (leaderboard has no class)"
+  },
+  "window_rows_all_tiers": 22588,
+  "window_rows_backtest_tier": 22576
+ },
+ "selection": {
+  "BOND": {
+   "top1": "BD-CREDIT-SPREAD-V2",
+   "top3": [
+    "BD-CREDIT-SPREAD-V2",
+    "BOND_TLT_TREND",
+    "BOND_TLT_RSI"
+   ],
+   "rank_source": "class_baseline_leaderboard.excess_pct"
+  },
+  "COMMODITY": {
+   "top1": "HERMES-N03",
+   "top3": [
+    "HERMES-N03",
+    "HERMES-03",
+    "HRV-COM-1"
+   ],
+   "rank_source": "class_baseline_leaderboard.excess_pct"
+  },
+  "CRYPTO": {
+   "top1": "KYT-02",
+   "top3": [
+    "KYT-02",
+    "KYT-01",
+    "KYT-03"
+   ],
+   "rank_source": "class_baseline_leaderboard.excess_pct"
+  },
+  "EQUITY": {
+   "top1": "EQ-03",
+   "top3": [
+    "EQ-03",
+    "HRV-EQU-1",
+    "HEN-TAC-EQ-MOM12"
+   ],
+   "rank_source": "class_baseline_leaderboard.excess_pct"
+  },
+  "ETF": {
+   "top1": "HRV-ETF-1",
+   "top3": [
+    "HRV-ETF-1",
+    "ETF-SWEEP-1",
+    "HEN-ETF_MOM_126_21_42"
+   ],
+   "rank_source": "class_baseline_leaderboard.excess_pct"
+  },
+  "FOREX": {
+   "top1": "HERMES-02",
+   "top3": [
+    "HERMES-02",
+    "HEN-Z_FADE_200_09_VIX25",
+    "FX-07"
+   ],
+   "rank_source": "strategies.json excess_ann_pct_per_year (leaderboard has no class)"
+  },
+  "FUTURES": {
+   "top1": "HERMES-N04",
+   "top3": [
+    "HERMES-N04",
+    "HRV-FUT-1",
+    "FU-06-V1"
+   ],
+   "rank_source": "class_baseline_leaderboard.excess_pct"
+  },
+  "MEMECOIN": {
+   "top1": "HRV-MEM-1",
+   "top3": [
+    "HRV-MEM-1",
+    "HERMES-N05",
+    "MC-08"
+   ],
+   "rank_source": "class_baseline_leaderboard.excess_pct"
+  },
+  "OPTIONS": {
+   "top1": "OPTIONS_VXX_CONTANGO_TREND",
+   "top3": [
+    "OPTIONS_VXX_CONTANGO_TREND",
+    "HRV-OPT-1",
+    "HERMES-N06"
+   ],
+   "rank_source": "strategies.json excess_ann_pct_per_year (leaderboard has no class)"
+  },
+  "PENNY": {
+   "top1": "PC-11",
+   "top3": [
+    "PC-11",
+    "PC-09"
+   ],
+   "rank_source": "strategies.json excess_ann_pct_per_year (leaderboard has no class)"
+  }
+ },
+ "global_mixes": {
+  "top1": {
+   "final_1000": 1793.28,
+   "maxDD": -10.59,
+   "cagr": 21.69,
+   "sharpe_monthly": 1.319,
+   "trades": 739
+  },
+  "top3": {
+   "final_1000": 1469.63,
+   "maxDD": -8.22,
+   "cagr": 13.81,
+   "sharpe_monthly": 1.25,
+   "trades": 1929
+  },
+  "blend": {
+   "final_1000": 1623.83,
+   "maxDD": -9.19,
+   "cagr": 17.7,
+   "sharpe_monthly": 1.312
+  },
+  "top3_per_strategy": {
+   "final_1000": 1455.59,
+   "maxDD": -6.31,
+   "cagr": 13.45,
+   "sharpe_monthly": 1.201,
+   "n_sleeves": 29
+  }
+ },
+ "per_class": {
+  "BOND": {
+   "top1": {
+    "final_1000": 1002.81,
+    "maxDD": -4.24,
+    "cagr": 0.09,
+    "sharpe_monthly": 0.051,
+    "trades": 17
+   },
+   "top3": {
+    "final_1000": 954.23,
+    "maxDD": -5.37,
+    "cagr": -1.56,
+    "sharpe_monthly": -1.069,
+    "trades": 41
+   },
+   "matches_freebuff_top1": true,
+   "matches_freebuff_top3": true
+  },
+  "COMMODITY": {
+   "top1": {
+    "final_1000": 1645.0,
+    "maxDD": -15.96,
+    "cagr": 18.21,
+    "sharpe_monthly": 1.291,
+    "trades": 74
+   },
+   "top3": {
+    "final_1000": 1627.53,
+    "maxDD": -10.27,
+    "cagr": 17.79,
+    "sharpe_monthly": 1.676,
+    "trades": 164
+   },
+   "matches_freebuff_top1": true,
+   "matches_freebuff_top3": true
+  },
+  "CRYPTO": {
+   "top1": {
+    "final_1000": 895.74,
+    "maxDD": -45.78,
+    "cagr": -3.63,
+    "sharpe_monthly": 0.055,
+    "trades": 78
+   },
+   "top3": {
+    "final_1000": 979.14,
+    "maxDD": -45.43,
+    "cagr": -0.71,
+    "sharpe_monthly": 0.122,
+    "trades": 225
+   },
+   "matches_freebuff_top1": true,
+   "matches_freebuff_top3": true
+  },
+  "EQUITY": {
+   "top1": {
+    "final_1000": 1630.55,
+    "maxDD": -19.72,
+    "cagr": 17.86,
+    "sharpe_monthly": 1.01,
+    "trades": 119
+   },
+   "top3": {
+    "final_1000": 1676.84,
+    "maxDD": -20.12,
+    "cagr": 18.97,
+    "sharpe_monthly": 1.236,
+    "trades": 275
+   },
+   "matches_freebuff_top1": true,
+   "matches_freebuff_top3": true
+  },
+  "ETF": {
+   "top1": {
+    "final_1000": 1751.36,
+    "maxDD": -1.63,
+    "cagr": 20.72,
+    "sharpe_monthly": 4.408,
+    "trades": 87
+   },
+   "top3": {
+    "final_1000": 1590.18,
+    "maxDD": -3.35,
+    "cagr": 16.87,
+    "sharpe_monthly": 3.25,
+    "trades": 288
+   },
+   "matches_freebuff_top1": true,
+   "matches_freebuff_top3": true
+  },
+  "FOREX": {
+   "top1": {
+    "final_1000": 1097.48,
+    "maxDD": -1.1,
+    "cagr": 3.18,
+    "sharpe_monthly": 1.588,
+    "trades": 86
+   },
+   "top3": {
+    "final_1000": 1087.57,
+    "maxDD": -1.28,
+    "cagr": 2.86,
+    "sharpe_monthly": 1.858,
+    "trades": 258
+   },
+   "matches_freebuff_top1": true,
+   "matches_freebuff_top3": true
+  },
+  "FUTURES": {
+   "top1": {
+    "final_1000": 2221.79,
+    "maxDD": -18.66,
+    "cagr": 30.78,
+    "sharpe_monthly": 1.107,
+    "trades": 65
+   },
+   "top3": {
+    "final_1000": 2229.45,
+    "maxDD": -14.13,
+    "cagr": 30.93,
+    "sharpe_monthly": 1.383,
+    "trades": 203
+   },
+   "matches_freebuff_top1": true,
+   "matches_freebuff_top3": true
+  },
+  "MEMECOIN": {
+   "top1": {
+    "final_1000": 6496.93,
+    "maxDD": -49.61,
+    "cagr": 87.56,
+    "sharpe_monthly": 0.792,
+    "trades": 48
+   },
+   "top3": {
+    "final_1000": 1888.33,
+    "maxDD": -38.96,
+    "cagr": 23.82,
+    "sharpe_monthly": 0.523,
+    "trades": 163
+   },
+   "matches_freebuff_top1": true,
+   "matches_freebuff_top3": true
+  },
+  "OPTIONS": {
+   "top1": {
+    "final_1000": 1420.17,
+    "maxDD": -45.74,
+    "cagr": 12.51,
+    "sharpe_monthly": 0.495,
+    "trades": 57
+   },
+   "top3": {
+    "final_1000": 1215.63,
+    "maxDD": -44.33,
+    "cagr": 6.78,
+    "sharpe_monthly": 0.358,
+    "trades": 163
+   },
+   "matches_freebuff_top1": true,
+   "matches_freebuff_top3": true
+  },
+  "PENNY": {
+   "top1": {
+    "final_1000": 2887.88,
+    "maxDD": -75.81,
+    "cagr": 42.82,
+    "sharpe_monthly": 0.782,
+    "trades": 108
+   },
+   "top3": {
+    "final_1000": 1916.91,
+    "maxDD": -49.73,
+    "cagr": 24.45,
+    "sharpe_monthly": 0.765,
+    "trades": 149
+   },
+   "matches_freebuff_top1": true,
+   "matches_freebuff_top3": true
+  }
+ },
+ "checks": {
+  "global_top1_final": {
+   "recomputed": 1793.28,
+   "freebuff": 1793,
+   "match_rounded": true
+  },
+  "global_top3_final": {
+   "recomputed": 1469.63,
+   "freebuff": 1470,
+   "match_rounded": true
+  },
+  "global_blend_final": {
+   "recomputed": 1623.83,
+   "freebuff": 1624,
+   "match_rounded": true
+  },
+  "top3_per_strategy_final": {
+   "recomputed": 1455.59,
+   "freebuff": 1456,
+   "match_rounded": true
+  },
+  "top3_without_backtest_tier_filter": {
+   "final_1000": 1460.17,
+   "maxDD": -8.82,
+   "cagr": 13.57,
+   "sharpe_monthly": 1.225
+  },
+  "memo_top3_without_backtest_tier_filter": {
+   "final_1000": 1769.82,
+   "maxDD": -38.96,
+   "cagr": 21.15,
+   "sharpe_monthly": 0.494
+  }
+ }
+}

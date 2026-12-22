@@ -75,7 +75,7 @@ def rank(rows, min_n=MIN_N, metric="total"):
         st = st[st["n"] >= min_n].sort_values([metric, "n"], ascending=[False, False])
         for strat, r in st.iterrows():
             out.append({"asset_class": cls, "strategy": strat, **{k: (r[k] if k not in ("first", "last") else r[k].isoformat()) for k in st.columns}})
-    return sorted(out, key=lambda x: (CLASS_ORDER.index(x["asset_class"]) if x["asset_class"] in CLASS_ORDER else 99, -x["total"]))
+    return sorted(out, key=lambda x: (CLASS_ORDER.index(x["asset_class"]) if x["asset_class"] in CLASS_ORDER else 99, -x[metric], -x["n"]))
 
 
 def select(ranking, k):
@@ -294,6 +294,14 @@ def main():
     rk_mean = rank(san, metric="mean")
     out["sensitivity_top1_by_mean"] = select(rk_mean, 1)
     out["sensitivity_top3_by_mean"] = select(rk_mean, 3)
+    s1m = select(rk_mean, 1)
+    s3m = select(rk_mean, 3)
+    out["sensitivity_scenarios"] = {}
+    for cls in CLASS_ORDER:
+        if cls in s1m:
+            out["sensitivity_scenarios"][f"{cls} | top1 by mean"] = simulate(san, [(cls, s1m[cls][0])])
+    out["sensitivity_scenarios"]["MIX top1 by mean (4 classes)"] = simulate(san, [(c, s1m[c][0]) for c in CLASS_ORDER if c in s1m])
+    out["sensitivity_scenarios"]["MIX top3 by mean (4 classes)"] = simulate(san, [(c, s) for c in CLASS_ORDER if c in s3m for s in s3m[c]])
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     json.dump(out, open(args.out, "w", encoding="utf-8"), indent=1, default=str)
@@ -310,6 +318,11 @@ def main():
             print(f"{k:58s} n={v.get('n_trades',0):5d} $1000->{v.get('final_1000')!s:>10} $5000->{v.get('final_5000')!s:>11} ret={v.get('total_return_pct')}% mdd={v.get('max_drawdown_pct')}% sharpe={v.get('sharpe_annualized')}")
         elif v:
             print(f"{k:58s} {v}")
+    print("\n=== sensitivity: top-1 by mean per class ===")
+    for k, v in s1m.items():
+        print(f"   {k}: {v[0]}")
+    for k, v in out["sensitivity_scenarios"].items():
+        print(f"   {k:45s} n={v['n_trades']:5d} $1000->{v['final_1000']:>10} ret={v['total_return_pct']:>9}% mdd={v['max_drawdown_pct']:>6}% sharpe={v['sharpe_annualized']}")
     print("\n=== walk-forward test side (>= %s) ===" % WF_SPLIT)
     for k, v in wf["scenarios"].items():
         print(f"{k:45s} n={v.get('n_trades',0):5d} $1000->{v.get('final_1000')!s:>10} ret={v.get('total_return_pct')}% mdd={v.get('max_drawdown_pct')}% sharpe={v.get('sharpe_annualized')}")

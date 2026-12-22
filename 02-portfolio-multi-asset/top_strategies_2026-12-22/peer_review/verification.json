@@ -1,0 +1,347 @@
+{
+ "input": "resolved_closed_picks_net.json",
+ "rows": 8457,
+ "rows_sanitized": 8436,
+ "has_entry_timestamp": false,
+ "selected": {
+  "CRYPTO::momentum_breakout": {
+   "n": 129,
+   "first": "2026-05-10",
+   "last": "2026-11-05",
+   "mean_pct": 0.6283,
+   "std_pct": 7.7377,
+   "t_stat_naive": 0.922,
+   "trading_days": 45,
+   "span_days": 180,
+   "closes_per_day": 0.72,
+   "best_trade_pct": 11.56,
+   "sum_pct": 81.06,
+   "sum_without_best_pct": 69.49,
+   "best_trade_share_of_sum_pct": 14.3,
+   "worst_trade_pct": -11.6
+  },
+  "CRYPTO::prediction_market_consensus": {
+   "n": 79,
+   "first": "2026-12-14",
+   "last": "2026-12-22",
+   "mean_pct": 0.7506,
+   "std_pct": 2.1491,
+   "t_stat_naive": 3.104,
+   "trading_days": 9,
+   "span_days": 9,
+   "closes_per_day": 8.78,
+   "best_trade_pct": 2.35,
+   "sum_pct": 59.3,
+   "sum_without_best_pct": 56.95,
+   "best_trade_share_of_sum_pct": 4.0,
+   "worst_trade_pct": -3.2
+  },
+  "CRYPTO::bb-squeeze-breakout-scout": {
+   "n": 33,
+   "first": "2026-04-19",
+   "last": "2026-12-03",
+   "mean_pct": 0.1384,
+   "std_pct": 5.219,
+   "t_stat_naive": 0.152,
+   "trading_days": 24,
+   "span_days": 229,
+   "closes_per_day": 0.14,
+   "best_trade_pct": 12.7,
+   "sum_pct": 4.57,
+   "sum_without_best_pct": -8.13,
+   "best_trade_share_of_sum_pct": 278.0,
+   "worst_trade_pct": -8.56
+  },
+  "EQUITY::donchian-stock-breakout": {
+   "n": 48,
+   "first": "2026-03-09",
+   "last": "2026-12-21",
+   "mean_pct": 1.7669,
+   "std_pct": 8.4098,
+   "t_stat_naive": 1.456,
+   "trading_days": 41,
+   "span_days": 288,
+   "closes_per_day": 0.17,
+   "best_trade_pct": 19.49,
+   "sum_pct": 84.81,
+   "sum_without_best_pct": 65.32,
+   "best_trade_share_of_sum_pct": 23.0,
+   "worst_trade_pct": -22.59
+  },
+  "EQUITY::vol-contraction-scout": {
+   "n": 70,
+   "first": "2026-03-17",
+   "last": "2026-12-21",
+   "mean_pct": 0.8028,
+   "std_pct": 5.8334,
+   "t_stat_naive": 1.151,
+   "trading_days": 58,
+   "span_days": 280,
+   "closes_per_day": 0.25,
+   "best_trade_pct": 15.86,
+   "sum_pct": 56.19,
+   "sum_without_best_pct": 40.33,
+   "best_trade_share_of_sum_pct": 28.2,
+   "worst_trade_pct": -10.87
+  },
+  "EQUITY::Breakout Momentum": {
+   "n": 38,
+   "first": "2026-03-19",
+   "last": "2026-05-11",
+   "mean_pct": 1.3076,
+   "std_pct": 4.3202,
+   "t_stat_naive": 1.866,
+   "trading_days": 16,
+   "span_days": 54,
+   "closes_per_day": 0.7,
+   "best_trade_pct": 8.28,
+   "sum_pct": 49.69,
+   "sum_without_best_pct": 41.41,
+   "best_trade_share_of_sum_pct": 16.7,
+   "worst_trade_pct": -6.9
+  },
+  "ETF::rs-breakout-scout": {
+   "n": 86,
+   "first": "2026-02-26",
+   "last": "2026-12-10",
+   "mean_pct": 0.5932,
+   "std_pct": 2.8774,
+   "t_stat_naive": 1.912,
+   "trading_days": 64,
+   "span_days": 288,
+   "closes_per_day": 0.3,
+   "best_trade_pct": 6.47,
+   "sum_pct": 51.01,
+   "sum_without_best_pct": 44.55,
+   "best_trade_share_of_sum_pct": 12.7,
+   "worst_trade_pct": -10.35
+  },
+  "ETF::adx-trend-scout": {
+   "n": 46,
+   "first": "2026-04-15",
+   "last": "2026-12-08",
+   "mean_pct": 0.2727,
+   "std_pct": 1.6497,
+   "t_stat_naive": 1.121,
+   "trading_days": 37,
+   "span_days": 238,
+   "closes_per_day": 0.19,
+   "best_trade_pct": 2.91,
+   "sum_pct": 12.54,
+   "sum_without_best_pct": 9.64,
+   "best_trade_share_of_sum_pct": 23.2,
+   "worst_trade_pct": -2.64
+  },
+  "ETF::rsi-divergence-scout": {
+   "n": 57,
+   "first": "2026-03-17",
+   "last": "2026-12-17",
+   "mean_pct": 0.0257,
+   "std_pct": 3.7571,
+   "t_stat_naive": 0.052,
+   "trading_days": 43,
+   "span_days": 276,
+   "closes_per_day": 0.21,
+   "best_trade_pct": 8.27,
+   "sum_pct": 1.46,
+   "sum_without_best_pct": -6.81,
+   "best_trade_share_of_sum_pct": 565.2,
+   "worst_trade_pct": -6.95
+  },
+  "FOREX::london-breakout-scout": {
+   "n": 64,
+   "first": "2026-03-11",
+   "last": "2026-08-10",
+   "mean_pct": -0.0837,
+   "std_pct": 0.4591,
+   "t_stat_naive": -1.459,
+   "trading_days": 43,
+   "span_days": 153,
+   "closes_per_day": 0.42,
+   "best_trade_pct": 0.75,
+   "sum_pct": -5.36,
+   "sum_without_best_pct": -6.11,
+   "best_trade_share_of_sum_pct": null,
+   "worst_trade_pct": -1.41
+  },
+  "FOREX::Breakout Momentum": {
+   "n": 37,
+   "first": "2026-03-20",
+   "last": "2026-05-11",
+   "mean_pct": -0.457,
+   "std_pct": 1.233,
+   "t_stat_naive": -2.255,
+   "trading_days": 13,
+   "span_days": 53,
+   "closes_per_day": 0.7,
+   "best_trade_pct": 2.61,
+   "sum_pct": -16.91,
+   "sum_without_best_pct": -19.52,
+   "best_trade_share_of_sum_pct": null,
+   "worst_trade_pct": -3.19
+  },
+  "FOREX::forex_zscore_200d_fade": {
+   "n": 33,
+   "first": "2026-12-06",
+   "last": "2026-12-22",
+   "mean_pct": -0.7029,
+   "std_pct": 1.3136,
+   "t_stat_naive": -3.074,
+   "trading_days": 10,
+   "span_days": 17,
+   "closes_per_day": 1.94,
+   "best_trade_pct": 0.8,
+   "sum_pct": -23.2,
+   "sum_without_best_pct": -23.99,
+   "best_trade_share_of_sum_pct": null,
+   "worst_trade_pct": -7.48
+  }
+ },
+ "ranking_by_metric": {
+  "CRYPTO": {
+   "total": [
+    "momentum_breakout",
+    "prediction_market_consensus",
+    "bb-squeeze-breakout-scout"
+   ],
+   "mean": [
+    "prediction_market_consensus",
+    "momentum_breakout",
+    "bb-squeeze-breakout-scout"
+   ],
+   "geo_mean": [
+    "prediction_market_consensus",
+    "momentum_breakout",
+    "bb-squeeze-breakout-scout"
+   ],
+   "n_eligible": 10
+  },
+  "EQUITY": {
+   "total": [
+    "donchian-stock-breakout",
+    "vol-contraction-scout",
+    "Breakout Momentum"
+   ],
+   "mean": [
+    "donchian-stock-breakout",
+    "Breakout Momentum",
+    "vol-contraction-scout"
+   ],
+   "geo_mean": [
+    "donchian-stock-breakout",
+    "Breakout Momentum",
+    "vol-contraction-scout"
+   ],
+   "n_eligible": 17
+  },
+  "ETF": {
+   "total": [
+    "rs-breakout-scout",
+    "adx-trend-scout",
+    "rsi-divergence-scout"
+   ],
+   "mean": [
+    "rs-breakout-scout",
+    "adx-trend-scout",
+    "rsi-divergence-scout"
+   ],
+   "geo_mean": [
+    "rs-breakout-scout",
+    "adx-trend-scout",
+    "momentum-factor"
+   ],
+   "n_eligible": 6
+  },
+  "FOREX": {
+   "total": [
+    "london-breakout-scout",
+    "Breakout Momentum",
+    "forex_zscore_200d_fade"
+   ],
+   "mean": [
+    "london-breakout-scout",
+    "Breakout Momentum",
+    "forex_zscore_200d_fade"
+   ],
+   "geo_mean": [
+    "london-breakout-scout",
+    "Breakout Momentum",
+    "forex_zscore_200d_fade"
+   ],
+   "n_eligible": 3
+  }
+ },
+ "sharpe_252": {
+  "EQUITY | top1 exclusive": {
+   "sharpe_365": 1.538,
+   "sharpe_252": 1.278
+  },
+  "EQUITY | top3 exclusive": {
+   "sharpe_365": 1.9925,
+   "sharpe_252": 1.656
+  },
+  "ETF | top1 exclusive": {
+   "sharpe_365": 1.8415,
+   "sharpe_252": 1.53
+  },
+  "ETF | top3 exclusive": {
+   "sharpe_365": 1.4095,
+   "sharpe_252": 1.171
+  },
+  "FOREX | top1 exclusive": {
+   "sharpe_365": -2.0027,
+   "sharpe_252": -1.664
+  },
+  "FOREX | top3 exclusive": {
+   "sharpe_365": -3.3342,
+   "sharpe_252": -2.77
+  }
+ },
+ "data_integrity_flags": {
+  "CRYPTO::MomentumEMA": {
+   "n": 73,
+   "win_rate_pct": 0.0,
+   "mean_pct": -2.1,
+   "sum_pct": -153.28,
+   "trading_days": 1,
+   "first": "2026-12-22",
+   "last": "2026-12-22"
+  },
+  "EQUITY::penny_stock_picks": {
+   "n": 81,
+   "win_rate_pct": 7.4,
+   "mean_pct": -12.04,
+   "sum_pct": -975.06,
+   "trading_days": 3,
+   "first": "2026-12-16",
+   "last": "2026-12-22"
+  },
+  "CRYPTO::unknown": {
+   "n": 276,
+   "win_rate_pct": 29.3,
+   "mean_pct": -0.79,
+   "sum_pct": -218.39,
+   "trading_days": 78,
+   "first": "2026-03-02",
+   "last": "2026-12-22"
+  }
+ },
+ "recovery_from_drawdown": {
+  "EQUITY | top1 exclusive": {
+   "max_drawdown_pct": 40.81,
+   "gain_needed_to_recover_pct": 68.9
+  },
+  "CRYPTO | top1 exclusive": {
+   "max_drawdown_pct": 82.72,
+   "gain_needed_to_recover_pct": 478.7
+  },
+  "MIX top1 all eligible classes": {
+   "max_drawdown_pct": 56.03,
+   "gain_needed_to_recover_pct": 127.4
+  },
+  "MIX top3 all eligible classes": {
+   "max_drawdown_pct": 35.4,
+   "gain_needed_to_recover_pct": 54.8
+  }
+ }
+}

@@ -20,8 +20,8 @@
 
 ## 1. Method (exactly what was computed)
 
-- **Selection.** Within each asset class, strategies are ranked by **cumulative net PnL%** (sum of `pnl_net_pct`). A strategy is eligible only with **n ≥ 30** closed trades in the ledger. Ranking by mean net PnL per trade gives the **same** top-1 and top-3 sets in every class (see `results.json` → `sensitivity_top1_by_mean`, `sensitivity_top3_by_mean`).
-- **Outlier handling.** The ranking is run on rows with `pnl_net_pct` in [−30%, +50%] (8,436 of 8,457 rows). The 21 dropped rows are listed in Appendix A; they are price-scale corruptions in the source feed (9 positive rows add +3447.55 %-points, 12 negative rows add −707.08). Under the n≥30 gate the raw and sanitized rankings are identical (`top1 raw == sanitized: True`, `top3: True`).
+- **Selection.** Within each asset class, strategies are ranked by **cumulative net PnL%** (sum of `pnl_net_pct`). A strategy is eligible only with **n ≥ 30** closed trades in the ledger. Sensitivity to the ranking metric: ranking by mean net PnL per trade keeps the same top-3 SET in every class (only the order changes) but changes CRYPTO top-1 to `prediction_market_consensus` (mean +0.751% vs `momentum_breakout` +0.628%) — see section 3. (Corrected 2026-12-22 14:58 EST: an earlier version of this line said the mean ranking gives the same top-1 in every class; that was caused by a bug in `rank(metric='mean')` that re-sorted by total — fixed, and flagged by the Inception peer review.)
+- **Outlier handling.** The ranking is run on rows with `pnl_net_pct` in [−30%, +50%] (8,436 of 8,457 rows). Limitation (peer review, 2026-12-22): this drop rule is outcome-based, not a price-sanity test; a production ledger should reject such rows at ingestion by comparing price jumps to exchange OHLC. None of the 21 rows belongs to a selected n≥30 strategy. The 21 dropped rows are listed in Appendix A; they are price-scale corruptions in the source feed (9 positive rows add +3447.55 %-points, 12 negative rows add −707.08). Under the n≥30 gate the raw and sanitized rankings are identical (`top1 raw == sanitized: True`, `top3: True`).
 - **Trade simulation.** Each selected (class, strategy) is one bucket. A bucket is 100% invested in its own trades, one at a time, in `closed_at` order, fully compounded: `V ← V × (1 + pnl_net_pct/100)`. Exclusive = one class only (top-1 = 1 bucket, top-3 = 3 buckets at 1/3 each). Mix = equal weight across all selected buckets across classes (top-1 × 4 classes = 25% each; top-3 × 4 classes = 12 × 8.33%).
 - **Metrics.** Final value after the last trade; **max drawdown** = largest peak-to-trough fall of the daily marked portfolio equity (equity forward-filled over calendar days, UTC); **Sharpe** = mean/std of daily returns (ddof=1) × √365; **CAGR** = (final/initial)^(365/days) − 1; **PF** = gross winning % / |gross losing %| over the bucket's trades; **fixed-stake** = initial + equal-weighted sum of net PnL% (no compounding).
 - **$1,000 vs $5,000.** With fractional units and no minimum lot, $5,000 = 5 × $1,000 on every scenario (exact ratio 5.0000 in `results.json`); the same max DD / Sharpe. It only differs if integer shares/contracts or minimum notionals are imposed, which this model does not.
@@ -62,6 +62,8 @@ Published audit3_ledger.json verdicts (generated 2026-12-22T18:33:10Z, 52 tested
 | BOND | — | *(no strategy with n ≥ 30)* | — | — | — | — | — | — |
 | COMMODITY | — | *(no strategy with n ≥ 30)* | — | — | — | — | — | — |
 | FUTURES | — | *(no strategy with n ≥ 30)* | — | — | — | — | — | — |
+
+**Sensitivity to ranking by mean net PnL per trade** (instead of cumulative): CRYPTO top-1 becomes `prediction_market_consensus` (n=79, 2026-12-14 → 2026-12-22): $1,000 → $1,773.31 (+77.33%, max DD 11.3%, Sharpe 9.30 — only 9 days / 79 trades, so the Sharpe is not meaningful); the 4-class mix top-1 by mean: $1,000 → $1,573.67 (+57.37%, max DD 19.1%, Sharpe 1.92). EQUITY, ETF and FOREX top-1 are unchanged. The top-3 sets are identical in all 4 classes (order differs).
 
 Classes without an eligible strategy: BOND 44 trades (max strategy n=7), COMMODITY 12 (max 4), FUTURES 5 (max 5). Their best ungated names (e.g. COMMODITY `commodity_momentum` n=4 +13.39%, BOND `bond_tlt_trend_vol_scaled` n=1 +2.95%) are below the sample gate and are not traded in the scenarios.
 
@@ -258,4 +260,8 @@ python render_report.py              # writes this REPORT.md
 | FOREX | `london-breakout-scout` | 64 | -5.36% | -0.084% | 39.1% | 0.67 | 2026-03-11 → 2026-08-10 |
 | FOREX | `Breakout Momentum` | 37 | -16.91% | -0.457% | 40.5% | 0.40 | 2026-03-20 → 2026-05-11 |
 | FOREX | `forex_zscore_200d_fade` | 33 | -23.20% | -0.703% | 9.1% | 0.07 | 2026-12-06 → 2026-12-22 |
+
+## 9. Peer review (2026-12-22)
+
+Four external models (DeepSeek, Qwen, Inception Mercury 3, Xiaomi MiMo) reviewed this report, its method and its selected strategies on 2026-12-22. Their verdicts, optimisations, research-backed alternatives and kill tests, plus my verification of their claims and one correction it triggered, are in [`PEER_REVIEW.md`](PEER_REVIEW.md). The review also re-verified freebuff's sibling report (`updates/2026-12-22-top-strategy-portfolio-sim.md`, Strategy Hub ledger): every published number reproduces (global top-1 $1,793.28, top-3 $1,469.63, blend $1,623.83, 29 sleeves $1,455.59).
 

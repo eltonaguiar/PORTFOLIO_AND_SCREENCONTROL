@@ -79,9 +79,13 @@ A("")
 A("## 1. Method (exactly what was computed)")
 A("")
 A("- **Selection.** Within each asset class, strategies are ranked by **cumulative net PnL%** (sum of `pnl_net_pct`). "
-  "A strategy is eligible only with **n ≥ 30** closed trades in the ledger. Ranking by mean net PnL per trade gives the "
-  "**same** top-1 and top-3 sets in every class (see `results.json` → `sensitivity_top1_by_mean`, `sensitivity_top3_by_mean`).")
+  "A strategy is eligible only with **n ≥ 30** closed trades in the ledger. Sensitivity to the ranking metric: ranking by mean net PnL per trade "
+  "keeps the same top-3 SET in every class (only the order changes) but changes CRYPTO top-1 to `prediction_market_consensus` "
+  "(mean +0.751% vs `momentum_breakout` +0.628%) — see section 3. "
+  "(Corrected 2026-12-22 14:58 EST: an earlier version of this line said the mean ranking gives the same top-1 in every class; "
+  "that was caused by a bug in `rank(metric='mean')` that re-sorted by total — fixed, and flagged by the Inception peer review.)")
 A("- **Outlier handling.** The ranking is run on rows with `pnl_net_pct` in [−30%, +50%] (8,436 of 8,457 rows). "
+  "Limitation (peer review, 2026-12-22): this drop rule is outcome-based, not a price-sanity test; a production ledger should reject such rows at ingestion by comparing price jumps to exchange OHLC. None of the 21 rows belongs to a selected n≥30 strategy. "
   "The 21 dropped rows are listed in Appendix A; they are price-scale corruptions in the source feed "
   f"(9 positive rows add +{3447.55:.2f} %-points, 12 negative rows add −{707.08:.2f}). "
   "Under the n≥30 gate the raw and sanitized rankings are identical (`top1 raw == sanitized: True`, `top3: True`).")
@@ -128,6 +132,14 @@ for c in CL:
         continue
     for i, x in enumerate(rk[:3], 1):
         A(f"| {c} | {i} | `{x['strategy']}` | {x['n']} | {x['total']:+.2f}% | {x['mean']:+.3f}% | {x['wr']*100:.1f}% | {x['pf']:.2f} | {x['first'][:10]} → {x['last'][:10]} |")
+A("")
+A("**Sensitivity to ranking by mean net PnL per trade** (instead of cumulative): CRYPTO top-1 becomes `prediction_market_consensus` "
+  f"(n=79, 2026-12-14 → 2026-12-22): $1,000 → {usd(R['sensitivity_scenarios']['CRYPTO | top1 by mean']['final_1000'])} ({pct(R['sensitivity_scenarios']['CRYPTO | top1 by mean']['total_return_pct'])}, "
+  f"max DD {R['sensitivity_scenarios']['CRYPTO | top1 by mean']['max_drawdown_pct']:.1f}%, Sharpe {R['sensitivity_scenarios']['CRYPTO | top1 by mean']['sharpe_annualized']:.2f} — "
+  "only 9 days / 79 trades, so the Sharpe is not meaningful); the 4-class mix top-1 by mean: "
+  f"$1,000 → {usd(R['sensitivity_scenarios']['MIX top1 by mean (4 classes)']['final_1000'])} ({pct(R['sensitivity_scenarios']['MIX top1 by mean (4 classes)']['total_return_pct'])}, "
+  f"max DD {R['sensitivity_scenarios']['MIX top1 by mean (4 classes)']['max_drawdown_pct']:.1f}%, Sharpe {R['sensitivity_scenarios']['MIX top1 by mean (4 classes)']['sharpe_annualized']:.2f}). "
+  "EQUITY, ETF and FOREX top-1 are unchanged. The top-3 sets are identical in all 4 classes (order differs).")
 A("")
 A("Classes without an eligible strategy: BOND 44 trades (max strategy n=7), COMMODITY 12 (max 4), FUTURES 5 (max 5). "
   "Their best ungated names (e.g. COMMODITY `commodity_momentum` n=4 +13.39%, BOND `bond_tlt_trend_vol_scaled` n=1 +2.95%) are below the sample gate and are not traded in the scenarios.")
@@ -268,5 +280,9 @@ for x in R["ranking"]["sanitized_n_ge_30"]:
     A(f"| {x['asset_class']} | `{x['strategy']}` | {x['n']} | {x['total']:+.2f}% | {x['mean']:+.3f}% | {x['wr']*100:.1f}% | {x['pf']:.2f} | {x['first'][:10]} → {x['last'][:10]} |")
 A("")
 
+A("## 9. Peer review (2026-12-22)")
+A("")
+A("Four external models (DeepSeek, Qwen, Inception Mercury 3, Xiaomi MiMo) reviewed this report, its method and its selected strategies on 2026-12-22. Their verdicts, optimisations, research-backed alternatives and kill tests, plus my verification of their claims and one correction it triggered, are in [`PEER_REVIEW.md`](PEER_REVIEW.md). The review also re-verified freebuff's sibling report (`updates/2026-12-22-top-strategy-portfolio-sim.md`, Strategy Hub ledger): every published number reproduces (global top-1 $1,793.28, top-3 $1,469.63, blend $1,623.83, 29 sleeves $1,455.59).")
+A("")
 open(os.path.join(here, "REPORT.md"), "w", encoding="utf-8", newline="\n").write("\n".join(L) + "\n")
 print("wrote REPORT.md", len("\n".join(L)), "chars")
