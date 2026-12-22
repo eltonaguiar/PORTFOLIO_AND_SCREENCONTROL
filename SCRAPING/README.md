@@ -18,6 +18,7 @@ Akamai wall are recorded as failures, not quietly dropped — the failures are t
 | `ANTIGRAVITY_KIT_2026-11-24/` | **Anti-bot bake-off** — which technique defeats which block (plain curl vs `curl_cffi` TLS vs Playwright headful vs nodriver vs patchright), measured on six retail targets. See `LESSONS.md` §15 |
 | `WEBCHAT_TO_API_2026-12-22T1820Z.md` | **Webchat → API access research (2026-12-22)** — live test of browser-only AI chat sites (DeepSeek, Qwen, MiMo, Inception, duck.ai) against browser automation, direct HTTP replay, api-anything, reverse-api-engineer, browse2api, web2api, crawl4ai, firecrawl-local |
 | `WEB_TO_API_TOOLS_BAKEOFF_2026-12-22T1900Z.md` | **Web-to-API tools bake-off (2026-12-22)** — the six repos installed and run on Windows: firecrawl-local, crawl4ai, reverse-api-engineer, api-anything, web2api, browse2api; plus live test messages + peer-review round on the DeepSeek / Qwen / MiMo chat tabs via `browse` |
+| `GITHUB_ACTIONS_LOG_SCRAPING_2026-12-22.md` | **GitHub Actions log scraping (2026-12-22)** — proven API path (`gh api .../actions/jobs/<id>/logs`, `gh run view --log`), browser fallback, expiry/pagination/parsing traps; links to `tools/gha_raw_logs.py` |
 
 ## The one-paragraph verdict
 

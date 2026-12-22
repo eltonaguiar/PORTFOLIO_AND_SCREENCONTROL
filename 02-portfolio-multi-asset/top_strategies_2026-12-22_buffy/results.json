@@ -1,0 +1,733 @@
+{
+  "window": [
+    "2024-01-01",
+    "2026-12-22"
+  ],
+  "selection": "active (not ELIMINATED/QUARANTINED/RETIRED/BLOCKED_ON_DATA), not buyhold, n>=20, not IMPLAUSIBLE; top by annualized excess return (leaderboard excess, else ann)",
+  "selected": {
+    "CRYPTO": [
+      "KYT-02",
+      "KYT-01",
+      "KYT-03"
+    ],
+    "EQUITY": [
+      "EQ-03",
+      "HRV-EQU-1",
+      "HEN-TAC-EQ-MOM12"
+    ],
+    "PENNY": [
+      "PC-11",
+      "PC-09"
+    ],
+    "ETF": [
+      "HRV-ETF-1",
+      "ETF-SWEEP-1",
+      "HEN-ETF_MOM_126_21_42"
+    ],
+    "FOREX": [
+      "HERMES-02",
+      "HEN-Z_FADE_200_09_VIX25",
+      "FX-07"
+    ],
+    "COMMODITY": [
+      "HERMES-N03",
+      "HERMES-03",
+      "HRV-COM-1"
+    ],
+    "BOND": [
+      "BD-CREDIT-SPREAD-V2",
+      "BOND_TLT_TREND",
+      "BOND_TLT_RSI"
+    ],
+    "MEMECOIN": [
+      "HRV-MEM-1",
+      "HERMES-N05",
+      "MC-08"
+    ],
+    "OPTIONS": [
+      "OPTIONS_VXX_CONTANGO_TREND",
+      "HRV-OPT-1",
+      "HERMES-N06"
+    ],
+    "FUTURES": [
+      "HERMES-N04",
+      "HRV-FUT-1",
+      "FU-06-V1"
+    ]
+  },
+  "results": {
+    "BOND": {
+      "top1": {
+        "label": "BD-CREDIT-SPREAD-V2",
+        "ntr": 17,
+        "nav": 1.0028092974899738,
+        "final_1k": 1002.8092974899738,
+        "final_5k": 5014.046487449869,
+        "total_ret_pct": 0.28092974899738277,
+        "cagr_pct": 0.09439602572836048,
+        "mdd_pct": 4.2395862502273225,
+        "sharpe_monthly": 0.050614277455322654,
+        "months": 36
+      },
+      "top3": {
+        "label": "top3mix",
+        "ntr": 41,
+        "nav": 0.9542327017836534,
+        "final_1k": 954.2327017836534,
+        "final_5k": 4771.163508918267,
+        "total_ret_pct": -4.576729821634662,
+        "cagr_pct": -1.5632625036200443,
+        "mdd_pct": 5.36523823501971,
+        "sharpe_monthly": -1.0686524477558832,
+        "months": 36
+      },
+      "blend": {
+        "label": "blend",
+        "ntr": 58,
+        "nav": 0.9782297389467507,
+        "final_1k": 978.2297389467507,
+        "final_5k": 4891.1486947337535,
+        "total_ret_pct": -2.1770261053249307,
+        "cagr_pct": -0.7375446838835398,
+        "mdd_pct": 4.210011141503874,
+        "sharpe_monthly": -0.41498439574488066,
+        "months": 36
+      },
+      "sids": [
+        "BD-CREDIT-SPREAD-V2",
+        "BOND_TLT_TREND",
+        "BOND_TLT_RSI"
+      ],
+      "meta": {
+        "BD-CREDIT-SPREAD-V2": {
+          "name": "bond_credit_spread_mean_reversion_v2",
+          "status": "OBSERVE",
+          "n_total": 72,
+          "n_window": 17
+        },
+        "BOND_TLT_TREND": {
+          "name": "Bond Tlt Trend",
+          "status": "ACCUMULATING",
+          "n_total": 21,
+          "n_window": 3
+        },
+        "BOND_TLT_RSI": {
+          "name": "Bond Tlt Rsi",
+          "status": "ACCUMULATING",
+          "n_total": 160,
+          "n_window": 21
+        }
+      }
+    },
+    "COMMODITY": {
+      "top1": {
+        "label": "HERMES-N03",
+        "ntr": 74,
+        "nav": 1.6450039902066853,
+        "final_1k": 1645.0039902066853,
+        "final_5k": 8225.019951033426,
+        "total_ret_pct": 64.50039902066852,
+        "cagr_pct": 18.223159160212134,
+        "mdd_pct": 15.961934775271274,
+        "sharpe_monthly": 1.290958923828824,
+        "months": 36
+      },
+      "top3": {
+        "label": "top3mix",
+        "ntr": 164,
+        "nav": 1.6275279882258973,
+        "final_1k": 1627.5279882258974,
+        "final_5k": 8137.639941129486,
+        "total_ret_pct": 62.752798822589725,
+        "cagr_pct": 17.799247384163074,
+        "mdd_pct": 10.270383649992674,
+        "sharpe_monthly": 1.6763407790335412,
+        "months": 36
+      },
+      "blend": {
+        "label": "blend",
+        "ntr": 238,
+        "nav": 1.6364769021310788,
+        "final_1k": 1636.4769021310788,
+        "final_5k": 8182.384510655394,
+        "total_ret_pct": 63.64769021310788,
+        "cagr_pct": 18.01669470211018,
+        "mdd_pct": 12.04089442314196,
+        "sharpe_monthly": 1.5054399117712236,
+        "months": 36
+      },
+      "sids": [
+        "HERMES-N03",
+        "HERMES-03",
+        "HRV-COM-1"
+      ],
+      "meta": {
+        "HERMES-N03": {
+          "name": "sma200_trend_h60_3atr",
+          "status": "ACCUMULATING",
+          "n_total": 637,
+          "n_window": 74
+        },
+        "HERMES-03": {
+          "name": "commodity_momentum",
+          "status": "ACCUMULATING",
+          "n_total": 30,
+          "n_window": 30
+        },
+        "HRV-COM-1": {
+          "name": "sma200_trend_h90_2.5atr",
+          "status": "ACCUMULATING",
+          "n_total": 289,
+          "n_window": 60
+        }
+      }
+    },
+    "CRYPTO": {
+      "top1": {
+        "label": "KYT-02",
+        "ntr": 78,
+        "nav": 0.8957394632908293,
+        "final_1k": 895.7394632908293,
+        "final_5k": 4478.697316454147,
+        "total_ret_pct": -10.426053670917067,
+        "cagr_pct": -3.635412481635125,
+        "mdd_pct": 45.78355096964443,
+        "sharpe_monthly": 0.05472607772531873,
+        "months": 36
+      },
+      "top3": {
+        "label": "top3mix",
+        "ntr": 225,
+        "nav": 0.9791429311467467,
+        "final_1k": 979.1429311467467,
+        "final_5k": 4895.714655733734,
+        "total_ret_pct": -2.0857068853253335,
+        "cagr_pct": -0.706389360756221,
+        "mdd_pct": 45.42918733716576,
+        "sharpe_monthly": 0.12233821605415227,
+        "months": 36
+      },
+      "blend": {
+        "label": "blend",
+        "ntr": 303,
+        "nav": 0.9383251161510476,
+        "final_1k": 938.3251161510476,
+        "final_5k": 4691.625580755238,
+        "total_ret_pct": -6.167488384895236,
+        "cagr_pct": -2.118253293601091,
+        "mdd_pct": 45.54636203512,
+        "sharpe_monthly": 0.08550226354870524,
+        "months": 36
+      },
+      "sids": [
+        "KYT-02",
+        "KYT-01",
+        "KYT-03"
+      ],
+      "meta": {
+        "KYT-02": {
+          "name": "donchian20_h10",
+          "status": "CANDIDATE",
+          "n_total": 273,
+          "n_window": 78
+        },
+        "KYT-01": {
+          "name": "keltner_up_h10",
+          "status": "CANDIDATE",
+          "n_total": 289,
+          "n_window": 75
+        },
+        "KYT-03": {
+          "name": "bb_break_up_h10",
+          "status": "CANDIDATE",
+          "n_total": 246,
+          "n_window": 72
+        }
+      }
+    },
+    "EQUITY": {
+      "top1": {
+        "label": "EQ-03",
+        "ntr": 119,
+        "nav": 1.6305544853818035,
+        "final_1k": 1630.5544853818035,
+        "final_5k": 8152.772426909018,
+        "total_ret_pct": 63.05544853818035,
+        "cagr_pct": 17.872876048378416,
+        "mdd_pct": 19.717867168510857,
+        "sharpe_monthly": 1.010472434549543,
+        "months": 36
+      },
+      "top3": {
+        "label": "top3mix",
+        "ntr": 275,
+        "nav": 1.6768429683427362,
+        "final_1k": 1676.8429683427362,
+        "final_5k": 8384.214841713681,
+        "total_ret_pct": 67.68429683427361,
+        "cagr_pct": 18.987851145508138,
+        "mdd_pct": 20.121381299284177,
+        "sharpe_monthly": 1.235595671480496,
+        "months": 36
+      },
+      "blend": {
+        "label": "blend",
+        "ntr": 394,
+        "nav": 1.6542700114442586,
+        "final_1k": 1654.2700114442587,
+        "final_5k": 8271.350057221292,
+        "total_ret_pct": 65.42700114442586,
+        "cagr_pct": 18.446711537217197,
+        "mdd_pct": 18.543253759377187,
+        "sharpe_monthly": 1.170236272329594,
+        "months": 36
+      },
+      "sids": [
+        "EQ-03",
+        "HRV-EQU-1",
+        "HEN-TAC-EQ-MOM12"
+      ],
+      "meta": {
+        "EQ-03": {
+          "name": "post_earnings_drift",
+          "status": "ACCUMULATING",
+          "n_total": 211,
+          "n_window": 119
+        },
+        "HRV-EQU-1": {
+          "name": "vol_squeeze_trend q0.20 h30",
+          "status": "CANDIDATE",
+          "n_total": 233,
+          "n_window": 45
+        },
+        "HEN-TAC-EQ-MOM12": {
+          "name": "ta_candle_mom_12_1_h20_eq",
+          "status": "CANDIDATE",
+          "n_total": 1191,
+          "n_window": 111
+        }
+      }
+    },
+    "ETF": {
+      "top1": {
+        "label": "HRV-ETF-1",
+        "ntr": 87,
+        "nav": 1.7513564398747319,
+        "final_1k": 1751.356439874732,
+        "final_5k": 8756.78219937366,
+        "total_ret_pct": 75.13564398747319,
+        "cagr_pct": 20.740558025203537,
+        "mdd_pct": 1.6304203287274281,
+        "sharpe_monthly": 4.408216760456872,
+        "months": 36
+      },
+      "top3": {
+        "label": "top3mix",
+        "ntr": 288,
+        "nav": 1.5901826691114662,
+        "final_1k": 1590.182669111466,
+        "final_5k": 7950.913345557331,
+        "total_ret_pct": 59.018266911146625,
+        "cagr_pct": 16.883137910219226,
+        "mdd_pct": 3.3484621589217944,
+        "sharpe_monthly": 3.250181311510068,
+        "months": 36
+      },
+      "blend": {
+        "label": "blend",
+        "ntr": 375,
+        "nav": 1.6688411308533497,
+        "final_1k": 1668.8411308533498,
+        "final_5k": 8344.205654266749,
+        "total_ret_pct": 66.88411308533497,
+        "cagr_pct": 18.7965800503719,
+        "mdd_pct": 2.45416352498149,
+        "sharpe_monthly": 3.9069332974791076,
+        "months": 36
+      },
+      "sids": [
+        "HRV-ETF-1",
+        "ETF-SWEEP-1",
+        "HEN-ETF_MOM_126_21_42"
+      ],
+      "meta": {
+        "HRV-ETF-1": {
+          "name": "top3_mom126_skip21_hold84 + SPY>200dSMA regime filter",
+          "status": "CANDIDATE",
+          "n_total": 417,
+          "n_window": 87
+        },
+        "ETF-SWEEP-1": {
+          "name": "top3_mom126_skip21_hold42",
+          "status": "CANDIDATE",
+          "n_total": 768,
+          "n_window": 102
+        },
+        "HEN-ETF_MOM_126_21_42": {
+          "name": "etf_momentum_top3_mom126_skip21_hold42",
+          "status": "ACCUMULATING",
+          "n_total": 372,
+          "n_window": 99
+        }
+      }
+    },
+    "FOREX": {
+      "top1": {
+        "label": "HERMES-02",
+        "ntr": 86,
+        "nav": 1.0974834474896364,
+        "final_1k": 1097.4834474896365,
+        "final_5k": 5487.417237448182,
+        "total_ret_pct": 9.748344748963644,
+        "cagr_pct": 3.177948689282295,
+        "mdd_pct": 1.095853785511931,
+        "sharpe_monthly": 1.5883150995098483,
+        "months": 36
+      },
+      "top3": {
+        "label": "top3mix",
+        "ntr": 258,
+        "nav": 1.0875671985471786,
+        "final_1k": 1087.5671985471786,
+        "final_5k": 5437.835992735893,
+        "total_ret_pct": 8.756719854717865,
+        "cagr_pct": 2.863461130176548,
+        "mdd_pct": 1.277710395206777,
+        "sharpe_monthly": 1.8581344397956108,
+        "months": 36
+      },
+      "blend": {
+        "label": "blend",
+        "ntr": 344,
+        "nav": 1.092529246684591,
+        "final_1k": 1092.529246684591,
+        "final_5k": 5462.646233422955,
+        "total_ret_pct": 9.252924668459105,
+        "cagr_pct": 3.0210661479765033,
+        "mdd_pct": 0.6408750669725349,
+        "sharpe_monthly": 2.0078390085869535,
+        "months": 36
+      },
+      "sids": [
+        "HERMES-02",
+        "HEN-Z_FADE_200_09_VIX25",
+        "FX-07"
+      ],
+      "meta": {
+        "HERMES-02": {
+          "name": "forex_zscore_200d_fade",
+          "status": "OBSERVE",
+          "n_total": 86,
+          "n_window": 86
+        },
+        "HEN-Z_FADE_200_09_VIX25": {
+          "name": "z_fade_vix25_filter",
+          "status": "ACCUMULATING",
+          "n_total": 144,
+          "n_window": 64
+        },
+        "FX-07": {
+          "name": "rate_differential_momentum",
+          "status": "ACCUMULATING",
+          "n_total": 166,
+          "n_window": 108
+        }
+      }
+    },
+    "FUTURES": {
+      "top1": {
+        "label": "HERMES-N04",
+        "ntr": 65,
+        "nav": 2.2217876230801563,
+        "final_1k": 2221.787623080156,
+        "final_5k": 11108.938115400782,
+        "total_ret_pct": 122.17876230801564,
+        "cagr_pct": 30.799194060117884,
+        "mdd_pct": 18.661878843808733,
+        "sharpe_monthly": 1.1069688191641045,
+        "months": 36
+      },
+      "top3": {
+        "label": "top3mix",
+        "ntr": 203,
+        "nav": 2.2294454687472434,
+        "final_1k": 2229.4454687472435,
+        "final_5k": 11147.227343736216,
+        "total_ret_pct": 122.94454687472434,
+        "cagr_pct": 30.950645524214472,
+        "mdd_pct": 14.131992958677964,
+        "sharpe_monthly": 1.382878915163013,
+        "months": 36
+      },
+      "blend": {
+        "label": "blend",
+        "ntr": 268,
+        "nav": 2.2273978015104245,
+        "final_1k": 2227.3978015104244,
+        "final_5k": 11136.989007552123,
+        "total_ret_pct": 122.73978015104245,
+        "cagr_pct": 30.91018206738736,
+        "mdd_pct": 13.187085774016028,
+        "sharpe_monthly": 1.2774542061076404,
+        "months": 36
+      },
+      "sids": [
+        "HERMES-N04",
+        "HRV-FUT-1",
+        "FU-06-V1"
+      ],
+      "meta": {
+        "HERMES-N04": {
+          "name": "donchian20_breakout_h40_2atr",
+          "status": "OBSERVE",
+          "n_total": 625,
+          "n_window": 65
+        },
+        "HRV-FUT-1": {
+          "name": "donchian40_breakout_h40_2.5atr",
+          "status": "ACCUMULATING",
+          "n_total": 218,
+          "n_window": 47
+        },
+        "FU-06-V1": {
+          "name": "trend_vol_filter_optimized",
+          "status": "ACCUMULATING",
+          "n_total": 151,
+          "n_window": 91
+        }
+      }
+    },
+    "MEMECOIN": {
+      "top1": {
+        "label": "HRV-MEM-1",
+        "ntr": 48,
+        "nav": 6.496926174998772,
+        "final_1k": 6496.926174998772,
+        "final_5k": 32484.63087499386,
+        "total_ret_pct": 549.6926174998772,
+        "cagr_pct": 87.6440426635192,
+        "mdd_pct": 49.614802084466426,
+        "sharpe_monthly": 0.7919840493544331,
+        "months": 36
+      },
+      "top3": {
+        "label": "top3mix",
+        "ntr": 163,
+        "nav": 1.8883346196103274,
+        "final_1k": 1888.3346196103275,
+        "final_5k": 9441.673098051637,
+        "total_ret_pct": 88.83346196103274,
+        "cagr_pct": 23.837598538247274,
+        "mdd_pct": 38.96266095174274,
+        "sharpe_monthly": 0.5233612465507591,
+        "months": 36
+      },
+      "blend": {
+        "label": "blend",
+        "ntr": 211,
+        "nav": 3.559020923697002,
+        "final_1k": 3559.0209236970018,
+        "final_5k": 17795.10461848501,
+        "total_ret_pct": 255.9020923697002,
+        "cagr_pct": 53.25927872873273,
+        "mdd_pct": 41.27074862580291,
+        "sharpe_monthly": 0.694577128699143,
+        "months": 36
+      },
+      "sids": [
+        "HRV-MEM-1",
+        "HERMES-N05",
+        "MC-08"
+      ],
+      "meta": {
+        "HRV-MEM-1": {
+          "name": "doge_sma50_trend_h10_2atr",
+          "status": "OBSERVE",
+          "n_total": 164,
+          "n_window": 48
+        },
+        "HERMES-N05": {
+          "name": "doge_btc_ratio_lb10",
+          "status": "OBSERVE",
+          "n_total": 126,
+          "n_window": 42
+        },
+        "MC-08": {
+          "name": "death_spiral_short",
+          "status": "ACCUMULATING",
+          "n_total": 162,
+          "n_window": 73
+        }
+      }
+    },
+    "OPTIONS": {
+      "top1": {
+        "label": "OPTIONS_VXX_CONTANGO_TREND",
+        "ntr": 57,
+        "nav": 1.4201737218604638,
+        "final_1k": 1420.1737218604637,
+        "final_5k": 7100.868609302319,
+        "total_ret_pct": 42.01737218604637,
+        "cagr_pct": 12.52172799688369,
+        "mdd_pct": 45.743129474608715,
+        "sharpe_monthly": 0.4947777757373633,
+        "months": 36
+      },
+      "top3": {
+        "label": "top3mix",
+        "ntr": 163,
+        "nav": 1.215632923873522,
+        "final_1k": 1215.632923873522,
+        "final_5k": 6078.16461936761,
+        "total_ret_pct": 21.563292387352195,
+        "cagr_pct": 6.787708493463507,
+        "mdd_pct": 44.32501096732429,
+        "sharpe_monthly": 0.3577901707067367,
+        "months": 36
+      },
+      "blend": {
+        "label": "blend",
+        "ntr": 220,
+        "nav": 1.3154926137601375,
+        "final_1k": 1315.4926137601374,
+        "final_5k": 6577.463068800687,
+        "total_ret_pct": 31.54926137601375,
+        "cagr_pct": 9.661081826298702,
+        "mdd_pct": 44.79753345666253,
+        "sharpe_monthly": 0.4314710766290618,
+        "months": 36
+      },
+      "sids": [
+        "OPTIONS_VXX_CONTANGO_TREND",
+        "HRV-OPT-1",
+        "HERMES-N06"
+      ],
+      "meta": {
+        "OPTIONS_VXX_CONTANGO_TREND": {
+          "name": "Short VXX only when VIX < VIX3M (contango) and VXX below its 20-day SMA; 10-day hold",
+          "status": "OBSERVE",
+          "n_total": 136,
+          "n_window": 57
+        },
+        "HRV-OPT-1": {
+          "name": "short_VXX_contango_vixfall10_h10",
+          "status": "ACCUMULATING",
+          "n_total": 136,
+          "n_window": 42
+        },
+        "HERMES-N06": {
+          "name": "vxx_short_contango_h10",
+          "status": "ACCUMULATING",
+          "n_total": 195,
+          "n_window": 64
+        }
+      }
+    },
+    "PENNY": {
+      "top1": {
+        "label": "PC-11",
+        "ntr": 108,
+        "nav": 2.887877111267927,
+        "final_1k": 2887.877111267927,
+        "final_5k": 14439.385556339634,
+        "total_ret_pct": 188.7877111267927,
+        "cagr_pct": 42.858004520869585,
+        "mdd_pct": 75.80846940024179,
+        "sharpe_monthly": 0.7816606030902347,
+        "months": 36
+      },
+      "top3": {
+        "label": "top3mix",
+        "ntr": 149,
+        "nav": 1.9169080394356017,
+        "final_1k": 1916.9080394356017,
+        "final_5k": 9584.540197178008,
+        "total_ret_pct": 91.69080394356017,
+        "cagr_pct": 24.464686147843185,
+        "mdd_pct": 49.72545354048569,
+        "sharpe_monthly": 0.7653247214237774,
+        "months": 36
+      },
+      "blend": {
+        "label": "blend",
+        "ntr": 257,
+        "nav": 2.360667688889123,
+        "final_1k": 2360.667688889123,
+        "final_5k": 11803.338444445615,
+        "total_ret_pct": 136.0667688889123,
+        "cagr_pct": 33.49386540527135,
+        "mdd_pct": 64.41975471208733,
+        "sharpe_monthly": 0.760035158690114,
+        "months": 36
+      },
+      "sids": [
+        "PC-11",
+        "PC-09"
+      ],
+      "meta": {
+        "PC-11": {
+          "name": "Cheap oversold-uptrend pullback: $1-2 band, RSI<50, 10d hold",
+          "status": "OBSERVE",
+          "n_total": 293,
+          "n_window": 108
+        },
+        "PC-09": {
+          "name": "January microcap effect via sub-$3 proxy (fixed)",
+          "status": "CANDIDATE",
+          "n_total": 154,
+          "n_window": 41
+        }
+      }
+    }
+  },
+  "global": {
+    "top1": {
+      "label": "global_top1_mix",
+      "ntr": 739,
+      "nav": 1.7932828794215585,
+      "final_1k": 1793.2828794215586,
+      "final_5k": 8966.414397107792,
+      "total_ret_pct": 79.32828794215585,
+      "cagr_pct": 21.70507229248684,
+      "mdd_pct": 10.590227413733016,
+      "sharpe_monthly": 1.3192756980160478,
+      "months": 36
+    },
+    "top3": {
+      "label": "global_top3_mix",
+      "ntr": 1929,
+      "nav": 1.4696311092126124,
+      "final_1k": 1469.6311092126125,
+      "final_5k": 7348.1555460630625,
+      "total_ret_pct": 46.96311092126124,
+      "cagr_pct": 13.82469767191299,
+      "mdd_pct": 8.224721424236687,
+      "sharpe_monthly": 1.2502722266530013,
+      "months": 36
+    },
+    "blend": {
+      "label": "global_blend",
+      "ntr": 2668,
+      "nav": 1.6238330453043845,
+      "final_1k": 1623.8330453043845,
+      "final_5k": 8119.165226521923,
+      "total_ret_pct": 62.38330453043845,
+      "cagr_pct": 17.709233468629627,
+      "mdd_pct": 9.192980603360255,
+      "sharpe_monthly": 1.3116561906193627,
+      "months": 36
+    },
+    "top3_eq_strat": {
+      "label": "global_top3_equal_strategy",
+      "ntr": 1929,
+      "nav": 1.4555852336487454,
+      "final_1k": 1455.5852336487453,
+      "final_5k": 7277.926168243727,
+      "total_ret_pct": 45.55852336487454,
+      "cagr_pct": 13.45765217877879,
+      "mdd_pct": 6.307360703871384,
+      "sharpe_monthly": 1.2007813592354903,
+      "months": 36
+    }
+  }
+}
