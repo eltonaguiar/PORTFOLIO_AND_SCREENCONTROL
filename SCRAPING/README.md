@@ -19,6 +19,7 @@ Akamai wall are recorded as failures, not quietly dropped — the failures are t
 | `WEBCHAT_TO_API_2026-12-22T1820Z.md` | **Webchat → API access research (2026-12-22)** — live test of browser-only AI chat sites (DeepSeek, Qwen, MiMo, Inception, duck.ai) against browser automation, direct HTTP replay, api-anything, reverse-api-engineer, browse2api, web2api, crawl4ai, firecrawl-local |
 | `WEB_TO_API_TOOLS_BAKEOFF_2026-12-22T1900Z.md` | **Web-to-API tools bake-off (2026-12-22)** — the six repos installed and run on Windows: firecrawl-local, crawl4ai, reverse-api-engineer, api-anything, web2api, browse2api; plus live test messages + peer-review round on the DeepSeek / Qwen / MiMo chat tabs via `browse` |
 | `GITHUB_ACTIONS_LOG_SCRAPING_2026-12-22.md` | **GitHub Actions log scraping (2026-12-22)** — proven API path (`gh api .../actions/jobs/<id>/logs`, `gh run view --log`), browser fallback, expiry/pagination/parsing traps; links to `tools/gha_raw_logs.py` |
+| `WEBCHAT_COOKIE_API_2026-12-22.md` | **Working cookie/token API for DeepSeek and Qwen (2026-12-22)** — tool `tools/webchat_cookie.py`: VSS copy of locked Chrome cookie DB, `rookie-cookies` decrypt, `browse eval` localStorage token, DeepSeek PoW (`DeepSeekHashV1`) solver, SSE answer parsing. Verified: PONG tests for both sites. No secrets stored |
 
 ## The one-paragraph verdict
 
