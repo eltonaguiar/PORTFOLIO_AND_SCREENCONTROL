@@ -492,3 +492,48 @@ browse fill --tab <tab> --selector textarea --value "your message"
 browse press --tab <tab> --key Enter
 browse eval --tab <tab> --expression 'JSON.stringify(document.body.innerText.slice(-2000))'
 ```
+
+---
+
+## Correction, 2026-12-22 15:05 EST — web2api DOES run on Windows (3 fixes)
+
+The section above concluded "server/CLI OK, recipe install broken on Windows" and "a full scrape could
+not be run". Re-tested and **overturned**: web2api now installs a recipe and serves real data on this
+same Windows host.
+
+```
+GET /hackernews/read?page=1  ->  200, 9.2 s, 30 real stories with title/url/score/comments
+```
+
+Three separate problems, only the first of which was in the original report:
+
+1. **POSIX directory fsync (the one identified above).** `web2api/recipe_store.py:169` calls
+   `os.open(recipes_dir, os.O_RDONLY)`, which Windows cannot do. Fix — guard it:
+   ```python
+   if os.name != "nt":   # Windows cannot os.open() a directory
+       directory_fd = os.open(recipes_dir, os.O_RDONLY)
+       try: os.fsync(directory_fd)
+       finally: os.close(directory_fd)
+   ```
+   After this, `recipes catalog add hackernews --yes` succeeds outright
+   (`Installed catalog recipe 'hackernews' as slug 'hackernews' (trusted).`).
+
+2. **The venv had silently died.** The earlier `uv pip install -e` had resolved to
+   `...\hermes\cache\scratch\web2api_bakeoff\Endogen_web2api`, and the host's scratch cleaner pruned it,
+   so the installed package pointed at a path that no longer existed and every invocation failed. Reinstall
+   from the stable clone: `uv pip install --python w2a_venv/Scripts/python.exe -e repos/web2api_bakeoff/Endogen_web2api`.
+   The `.exe` trampoline also fails (`uv trampoline failed to canonicalize script path`); use
+   `python -c "from web2api.cli import app; app()" <args>` instead.
+
+3. **Hermes' `PYTHONPATH` shadows the venv.** Launching without clearing it pulls `mcp` 2.x from a Hermes
+   install venv, where `FastMCP` was renamed to `MCPServer`, so `web2api.main` dies at import:
+   `ModuleNotFoundError: No module named 'mcp.server.fastmcp'`. Launch with `pythonpath`/`pythonhome`
+   stripped from the environment and the server starts clean.
+
+**So the ranking changes:** web2api is not "Linux/Docker-first, skip"; it is a working local
+page→JSON API on Windows once recipe install works. It still needs a maintained YAML recipe per site, and
+it is still not a chat driver.
+
+**Lesson for this folder:** a tool that "does not run" may be one `os.name` check plus a stale install away
+from running. The original verdict was honest about what was measured, but it generalised from a dependency
+failure to a platform verdict — and both later failures were environmental, not architectural.
