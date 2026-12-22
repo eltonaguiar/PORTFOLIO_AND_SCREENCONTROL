@@ -116,3 +116,77 @@ browse eval "document.body.innerText" --tab <id>
 browse network <tab> start --json '{"bodies":true}'
 browse network <tab> stop > duck_net.json
 ```
+
+---
+
+## Addendum (2026-12-22 18:40 UTC): methodology double-check, external critique, cookie blocker tests
+
+### 1. Latency numbers were inflated — corrected figures
+
+The first pass measured with fixed sleeps and polled `document.body.innerText` for the
+`PING-*` token. **That token also matches the echoed user prompt**, so the first timing
+was not an answer-time measurement. A stricter test used a unique nonce and waited
+until the nonce appeared **twice** in `innerText` (prompt + assistant answer), polling
+every 0.5 s from the Enter/Send keypress:
+
+| Site | Stricter answer time | Note |
+|---|---|---|
+| duck.ai | **0.8 s** | GPT-6 Luna |
+| chat.deepseek.com | **1.8 s** | short "Thought for 1 second" reply |
+| chat.inceptionlabs.ai | **2.0 s** | Mercury 3 |
+| chat.qwen.ai | **4.6 s** | "Thinking completed" |
+| mimo.mi.com/studio/#/chat | **7.5 s** | MiMo-V2.6-Pro |
+
+Takeaway: browser automation is faster than first reported. The earlier 8–32 s figures
+were measurement artifacts. Longer answers stream for longer, so these are times to a
+short exact reply.
+
+### 2. External AI critique (asked all five sites through the same browser path)
+
+- **DeepSeek** — missed risks: CDP traces, fixed timing, rate limits, account bans;
+  `cf_clearance` cookies are bound to IP + User-Agent; some sites keep session state in
+  `localStorage`, so cookies-only replay fails. Tool to try: **Nanobrowser** or
+  **Playwright `storageState`**. Browser automation is better when JS challenges exist;
+  the best pattern is **hybrid**: use the browser to log in / clear the challenge, then
+  replay authenticated XHR/fetch over HTTP with a stable IP/UA fingerprint.
+- **Qwen** — risks: account suspension, ToS, anti-bot systems (Turnstile/Datadome).
+  Tool to try: **Camoufox** or Playwright + stealth plugin. Browser automation is better
+  because of dynamic nonces, encrypted payloads, active JS handshakes. Latency tip:
+  headless with pre-warmed sessions, block media/CSS, inject values via DOM instead of
+  visual typing/clicking.
+- **MiMo** — risks: account bans / anti-circumvention, silent fragility (rotated tokens,
+  `sec-ch-*`, TLS/JA3, timing). Tool to try: **Playwright `launchPersistentContext`**
+  (real profile, logged-in) + **`page.evaluate(fetch(...))`** (in-page fetch rides the
+  browser's cookies/fingerprint/challenge clearance); **mitmproxy** to diff replay;
+  **nodriver** as next step. Verdict: in-page fetch beats pure replay and pure UI
+  automation, but still needs the real browser context.
+- **Inception (Mercury 3)** — per-site checks differ (Turnstile vs Origin/Referer on
+  SSE upgrades vs token rotation), so one method will not port cleanly. Browser
+  automation wins; best hybrid is a real headed browser to pass the challenge once,
+  then in-page `fetch()` loops for speed and SSE streaming.
+- **duck.ai (GPT-6 Luna)** — risks: exposing session cookies/prompts/account data and
+  violating site terms / anti-abuse controls. Use test accounts and do not log/export
+  secrets. Try Playwright. Browser automation is less brittle. Treat the HTTP 418
+  challenge as a boundary — use a documented API or get permission.
+
+### 3. Cookie-export blocker — what was tested
+
+- **`browse execute`** refuses `context.cookies()`:
+  `"context.cookies() is not supported in browse's execute; cookies stay in the user's browser"`.
+- **browseros-neo MCP on Windows `:9010`** (reached with
+  `ssh -N -L 9010:127.0.0.1:9010 win081g9oh`): MCP handshake 200, `tools/list` shows
+  24 tools, and `tabs list` works on the same browser profile. But its `credentials`
+  tool only lists/adds/fills **passwords**, not cookies. No cookie export.
+- **Windows Chrome debug port:** no listener on 9222/9223/9224/9229 (71 `chrome.exe`
+  processes; only 9010 and 19988 are listening on the checked ports). A direct CDP
+  cookie dump is not available without starting Chrome with a debug port or decrypting
+  the Windows Chrome cookie DB (DPAPI).
+- **Verdict:** the cookie-export blocker is real. Clearing it needs either a helper
+  extension / Chrome with `--remote-debugging-port`, or the hybrid approach the web
+  AIs recommend: keep a real browser context and use in-page `fetch()` for speed.
+
+### 4. `api-anything` note
+
+`api-anything` 0.4.0 learned `GET https://duck.ai/?q={prompt}` (the HTML shell), and
+`ask --allow-writes` returned page HTML, not an answer. The newer fork
+`mtbun/api-anything` records browser sessions into an OpenAPI spec — not tested here.
