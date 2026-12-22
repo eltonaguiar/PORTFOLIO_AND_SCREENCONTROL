@@ -1,0 +1,3519 @@
+{
+ "input": {
+  "file": "resolved_closed_picks_net.json",
+  "schema": "audit.canonical.v1",
+  "generated_at": "2026-12-22T17:02:24Z",
+  "rows": 8457,
+  "rows_sanitized": 8436,
+  "rows_dropped_as_outliers": 21,
+  "rows_sha256": "aadd531536e01b16e3f997fb27843baa188d4b67062161c523ee2ca55d7314d4",
+  "cost_model": {
+   "kind": "measured_class_slippage_bps",
+   "class_cost_bps": {
+    "BOND": 5.0,
+    "COMMODITY": 15.0,
+    "CRYPTO": 9.97,
+    "EQUITY": 5.0,
+    "ETF": 5.0,
+    "FOREX": 2.0,
+    "FUTURES": 15.0,
+    "MUTUAL_FUND": 8.0
+   },
+   "default_cost_bps": 10.0
+  },
+  "period": [
+   "2026-02-17T20:13:13+00:00",
+   "2026-12-22T16:25:24+00:00"
+  ],
+  "min_n": 30,
+  "sanitize_rule": "drop pnl_net_pct > 50.0 or < -30.0"
+ },
+ "class_counts": {
+  "CRYPTO": 6378,
+  "EQUITY": 1121,
+  "ETF": 619,
+  "FOREX": 278,
+  "BOND": 44,
+  "COMMODITY": 12,
+  "FUTURES": 5
+ },
+ "outliers": [
+  {
+   "id": "kimi_riseoftheclaw_OP-USD_LONG_unknown_20260217T202240.969074+0000",
+   "symbol": "OP-USD",
+   "asset_class": "CRYPTO",
+   "strategy": "unknown",
+   "direction": "LONG",
+   "entry_price": 0.18683432042598724,
+   "pnl_gross_pct": -34.3268,
+   "pnl_net_pct": -34.4265,
+   "closed_at": "2026-03-02T05:19:01.005531+00:00",
+   "exit_reason": "SL hit at $0.122700 (stop was $0.164675)"
+  },
+  {
+   "id": "mercury2_fast_BTCUSDT_20260308_1917",
+   "symbol": "BTCUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "Mercury2 Fast",
+   "direction": "LONG",
+   "entry_price": 228298.4436,
+   "pnl_gross_pct": -70.4055,
+   "pnl_net_pct": -70.5052,
+   "closed_at": "2026-03-09T08:15:09.371610+00:00",
+   "exit_reason": "LOST"
+  },
+  {
+   "id": "mercury2_fast_BTCUSDT_20260308_1927",
+   "symbol": "BTCUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "Mercury2 Fast",
+   "direction": "LONG",
+   "entry_price": 276287.7233,
+   "pnl_gross_pct": -75.5459,
+   "pnl_net_pct": -75.6456,
+   "closed_at": "2026-03-09T08:15:09.371610+00:00",
+   "exit_reason": "LOST"
+  },
+  {
+   "id": "super_signals_HYPEUSDT_LONG_strong_consensus_(alpha_engine,_quan_engine)_20261213T120903Z",
+   "symbol": "HYPEUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "strong consensus (alpha_engine, quan_engine)",
+   "direction": "LONG",
+   "entry_price": 39.91,
+   "pnl_gross_pct": 52.2175,
+   "pnl_net_pct": 52.1178,
+   "closed_at": "2026-12-13T12:19:59.734608+00:00",
+   "exit_reason": "WON"
+  },
+  {
+   "id": "aggregated_picks_BTCUSDT_LONG_strong_consensus_(kol_consensus,_kimi,_genome_legion)_20261212T050731Z",
+   "symbol": "BTCUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "strong consensus (kol_consensus, kimi, genome_legion)",
+   "direction": "LONG",
+   "entry_price": 66826.5,
+   "pnl_gross_pct": -34.5389,
+   "pnl_net_pct": -34.6386,
+   "closed_at": "2026-12-15T06:49:18.136879+00:00",
+   "exit_reason": "LOST"
+  },
+  {
+   "id": "super_signals_BNBUSDT_LONG_strong_consensus_(alpha_engine,_kimi)_20261217T040637Z",
+   "symbol": "BNBUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "strong consensus (alpha_engine, kimi)",
+   "direction": "LONG",
+   "entry_price": 5.561,
+   "pnl_gross_pct": 500.0,
+   "pnl_net_pct": 499.9003,
+   "closed_at": "2026-12-17T05:12:01.540322+00:00",
+   "exit_reason": "WON"
+  },
+  {
+   "id": "clone_hl_copy_Auros_66M::BTCUSDT::2026-03-19_1150",
+   "symbol": "BTCUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "clone_hl_copy_Auros_66M",
+   "direction": "LONG",
+   "entry_price": 69982.89,
+   "pnl_gross_pct": -35.4411,
+   "pnl_net_pct": -35.5408,
+   "closed_at": "2026-12-18T01:13:47.268223+00:00",
+   "exit_reason": "TIME_EXPIRY"
+  },
+  {
+   "id": "clone_hl_copy_PensionFund_24M::BNBUSDT::2026-03-19_1150",
+   "symbol": "BNBUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "clone_hl_copy_PensionFund_24M",
+   "direction": "LONG",
+   "entry_price": 644.09,
+   "pnl_gross_pct": -32.0421,
+   "pnl_net_pct": -32.1418,
+   "closed_at": "2026-12-18T01:13:47.274744+00:00",
+   "exit_reason": "TIME_EXPIRY"
+  },
+  {
+   "id": "clone_hl_copy_Auros_66M::FETUSDT::2026-03-19_1150",
+   "symbol": "FETUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "clone_hl_copy_Auros_66M",
+   "direction": "LONG",
+   "entry_price": 0.2105,
+   "pnl_gross_pct": -56.5558,
+   "pnl_net_pct": -56.6555,
+   "closed_at": "2026-12-18T01:13:47.320057+00:00",
+   "exit_reason": "TIME_EXPIRY"
+  },
+  {
+   "id": "clone_hl_copy_ABC_41M::METISUSDT::2026-03-19_1150",
+   "symbol": "METISUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "clone_hl_copy_ABC_41M",
+   "direction": "LONG",
+   "entry_price": 3.13,
+   "pnl_gross_pct": -46.3003,
+   "pnl_net_pct": -46.4,
+   "closed_at": "2026-12-18T01:13:47.322026+00:00",
+   "exit_reason": "TIME_EXPIRY"
+  },
+  {
+   "id": "iso_battleground_luxalgo_WIFUSDT_3089648151",
+   "symbol": "WIFUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "luxalgo_confluence",
+   "direction": "SHORT",
+   "entry_price": 0.1142,
+   "pnl_gross_pct": -99.0,
+   "pnl_net_pct": -99.0997,
+   "closed_at": "2026-12-19T00:53:16.059032+00:00",
+   "exit_reason": "SL_HIT"
+  },
+  {
+   "id": "super_signals_BNBUSDT_LONG_strong_consensus_(alpha_engine,_kimi)_20261219T150952Z",
+   "symbol": "BNBUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "strong consensus (alpha_engine, kimi)",
+   "direction": "LONG",
+   "entry_price": 53.72,
+   "pnl_gross_pct": 500.0,
+   "pnl_net_pct": 499.9003,
+   "closed_at": "2026-12-19T22:53:03.097915+00:00",
+   "exit_reason": "WON"
+  },
+  {
+   "id": "aggregated_picks_ETHUSDT_LONG_moderate_consensus_(incubator_fwd,_kimi,_genome)_20261219T221523Z",
+   "symbol": "ETHUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "moderate consensus (incubator_fwd, kimi, genome)",
+   "direction": "LONG",
+   "entry_price": 60.14,
+   "pnl_gross_pct": 500.0,
+   "pnl_net_pct": 499.9003,
+   "closed_at": "2026-12-20T04:37:20.777139+00:00",
+   "exit_reason": "WON"
+  },
+  {
+   "id": "super_signals_LTCUSDT_LONG_super_consensus_(alpha_engine,_coinglass_strategies,_quan_engine)_20261219T210959Z",
+   "symbol": "LTCUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "super consensus (alpha_engine, coinglass_strategies, quan_engine)",
+   "direction": "LONG",
+   "entry_price": 10.4815,
+   "pnl_gross_pct": 304.3791,
+   "pnl_net_pct": 304.2794,
+   "closed_at": "2026-12-20T04:37:20.777139+00:00",
+   "exit_reason": "WON"
+  },
+  {
+   "id": "aggregated_picks_SOLUSDT_LONG_moderate_consensus_(incubator_fwd,_kimi,_genome)_20261219T221523Z",
+   "symbol": "SOLUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "moderate consensus (incubator_fwd, kimi, genome)",
+   "direction": "LONG",
+   "entry_price": 1565.05,
+   "pnl_gross_pct": -96.1736,
+   "pnl_net_pct": -96.2733,
+   "closed_at": "2026-12-20T15:36:52.387304+00:00",
+   "exit_reason": "LOST"
+  },
+  {
+   "id": "super_signals_LTCUSDT_LONG_strong_consensus_(coinglass_strategies,_quan_engine)_20261220T102307Z",
+   "symbol": "LTCUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "strong consensus (coinglass_strategies, quan_engine)",
+   "direction": "LONG",
+   "entry_price": 42.39,
+   "pnl_gross_pct": 303.6329,
+   "pnl_net_pct": 303.5332,
+   "closed_at": "2026-12-20T15:36:52.387304+00:00",
+   "exit_reason": "LOST"
+  },
+  {
+   "id": "aggregated_picks_ETHUSDT_LONG_moderate_consensus_(genome,_incubator_fwd,_kimi)_20261220T102301Z",
+   "symbol": "ETHUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "moderate consensus (genome, incubator_fwd, kimi)",
+   "direction": "LONG",
+   "entry_price": 59.41,
+   "pnl_gross_pct": 500.0,
+   "pnl_net_pct": 499.9003,
+   "closed_at": "2026-12-20T16:53:09.279869+00:00",
+   "exit_reason": "WON"
+  },
+  {
+   "id": "super_signals_LTCUSDT_LONG_strong_consensus_(coinglass_strategies,_quan_engine)_20261220T153651Z",
+   "symbol": "LTCUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "strong consensus (coinglass_strategies, quan_engine)",
+   "direction": "LONG",
+   "entry_price": 174.6,
+   "pnl_gross_pct": -75.4238,
+   "pnl_net_pct": -75.5235,
+   "closed_at": "2026-12-21T01:04:25.777917+00:00",
+   "exit_reason": "LOST"
+  },
+  {
+   "id": "funding_rate_arb::BTWUSDT::2026-12-19_0040",
+   "symbol": "BTWUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "funding_rate_arb",
+   "direction": "LONG",
+   "entry_price": 3.6033,
+   "pnl_gross_pct": -50.1346,
+   "pnl_net_pct": -50.2343,
+   "closed_at": "2026-12-21T07:06:25.125148+00:00",
+   "exit_reason": "SL_HIT_RESOLVED"
+  },
+  {
+   "id": "super_signals_HYPEUSDT_LONG_super_consensus_(claude_gainer_st,_kimi,_luxalgo_filters)_20261220T234631Z",
+   "symbol": "HYPEUSDT",
+   "asset_class": "CRYPTO",
+   "strategy": "super consensus (claude_gainer_st, kimi, luxalgo_filters)",
+   "direction": "LONG",
+   "entry_price": 2.268,
+   "pnl_gross_pct": 500.0,
+   "pnl_net_pct": 499.9003,
+   "closed_at": "2026-12-21T14:38:39.524172+00:00",
+   "exit_reason": "WON"
+  },
+  {
+   "id": "multi_asset_stocks_rsi2_pullback::LLY::2026-12-21_0405",
+   "symbol": "LLY",
+   "asset_class": "CRYPTO",
+   "strategy": "stocks_rsi2_pullback",
+   "direction": "LONG",
+   "entry_price": 339.24224853515625,
+   "pnl_gross_pct": 288.2152,
+   "pnl_net_pct": 288.1155,
+   "closed_at": "2026-12-22T01:52:41.039126+00:00",
+   "exit_reason": "TP_HIT_REPLAY"
+  }
+ ],
+ "class_stats": {
+  "raw_all_rows": {
+   "BOND": {
+    "n": 44,
+    "win_rate_pct": 34.09,
+    "mean_pct": -0.241,
+    "sum_pct": -10.6,
+    "profit_factor": 0.5785,
+    "best": 2.95,
+    "worst": -2.92
+   },
+   "COMMODITY": {
+    "n": 12,
+    "win_rate_pct": 50.0,
+    "mean_pct": -0.1771,
+    "sum_pct": -2.13,
+    "profit_factor": 0.8876,
+    "best": 6.15,
+    "worst": -8.27
+   },
+   "CRYPTO": {
+    "n": 6378,
+    "win_rate_pct": 39.87,
+    "mean_pct": 0.2027,
+    "sum_pct": 1292.91,
+    "profit_factor": 1.1141,
+    "best": 499.9,
+    "worst": -99.1
+   },
+   "EQUITY": {
+    "n": 1121,
+    "win_rate_pct": 42.02,
+    "mean_pct": -0.7928,
+    "sum_pct": -888.73,
+    "profit_factor": 0.737,
+    "best": 37.44,
+    "worst": -24.65
+   },
+   "ETF": {
+    "n": 619,
+    "win_rate_pct": 42.97,
+    "mean_pct": -0.071,
+    "sum_pct": -43.98,
+    "profit_factor": 0.9427,
+    "best": 19.95,
+    "worst": -14.53
+   },
+   "FOREX": {
+    "n": 278,
+    "win_rate_pct": 33.09,
+    "mean_pct": -0.2427,
+    "sum_pct": -67.46,
+    "profit_factor": 0.5331,
+    "best": 3.81,
+    "worst": -7.48
+   },
+   "FUTURES": {
+    "n": 5,
+    "win_rate_pct": 40.0,
+    "mean_pct": -1.5721,
+    "sum_pct": -7.86,
+    "profit_factor": 0.5316,
+    "best": 5.07,
+    "worst": -9.24
+   }
+  },
+  "sanitized": {
+   "BOND": {
+    "n": 44,
+    "win_rate_pct": 34.09,
+    "mean_pct": -0.241,
+    "sum_pct": -10.6,
+    "profit_factor": 0.5785,
+    "best": 2.95,
+    "worst": -2.92
+   },
+   "COMMODITY": {
+    "n": 12,
+    "win_rate_pct": 50.0,
+    "mean_pct": -0.1771,
+    "sum_pct": -2.13,
+    "profit_factor": 0.8876,
+    "best": 6.15,
+    "worst": -8.27
+   },
+   "CRYPTO": {
+    "n": 6357,
+    "win_rate_pct": 39.86,
+    "mean_pct": -0.2277,
+    "sum_pct": -1447.55,
+    "profit_factor": 0.8638,
+    "best": 30.1,
+    "worst": -20.84
+   },
+   "EQUITY": {
+    "n": 1121,
+    "win_rate_pct": 42.02,
+    "mean_pct": -0.7928,
+    "sum_pct": -888.73,
+    "profit_factor": 0.737,
+    "best": 37.44,
+    "worst": -24.65
+   },
+   "ETF": {
+    "n": 619,
+    "win_rate_pct": 42.97,
+    "mean_pct": -0.071,
+    "sum_pct": -43.98,
+    "profit_factor": 0.9427,
+    "best": 19.95,
+    "worst": -14.53
+   },
+   "FOREX": {
+    "n": 278,
+    "win_rate_pct": 33.09,
+    "mean_pct": -0.2427,
+    "sum_pct": -67.46,
+    "profit_factor": 0.5331,
+    "best": 3.81,
+    "worst": -7.48
+   },
+   "FUTURES": {
+    "n": 5,
+    "win_rate_pct": 40.0,
+    "mean_pct": -1.5721,
+    "sum_pct": -7.86,
+    "profit_factor": 0.5316,
+    "best": 5.07,
+    "worst": -9.24
+   }
+  }
+ },
+ "ranking": {
+  "sanitized_n_ge_30": [
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "momentum_breakout",
+    "n": 129,
+    "total": 81.05610000000001,
+    "mean": 0.6283418604651164,
+    "wr": 0.4806201550387597,
+    "pf": 1.1794336874732836,
+    "first": "2026-05-10T16:34:20+00:00",
+    "last": "2026-11-05T18:08:37+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "prediction_market_consensus",
+    "n": 79,
+    "total": 59.2973,
+    "mean": 0.7505987341772152,
+    "wr": 0.6455696202531646,
+    "pf": 2.0126302774869913,
+    "first": "2026-12-14T20:59:35.458165+00:00",
+    "last": "2026-12-22T08:59:50.859760+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "bb-squeeze-breakout-scout",
+    "n": 33,
+    "total": 4.567199999999998,
+    "mean": 0.13839999999999994,
+    "wr": 0.45454545454545453,
+    "pf": 1.0642082014758665,
+    "first": "2026-04-19T07:34:27+00:00",
+    "last": "2026-12-03T05:21:21+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "bollinger-squeeze",
+    "n": 52,
+    "total": -1.6430000000000016,
+    "mean": -0.03159615384615388,
+    "wr": 0.46153846153846156,
+    "pf": 0.9884615033474281,
+    "first": "2026-02-23T07:16:37+00:00",
+    "last": "2026-12-03T06:15:01+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "funding-rate-reversal",
+    "n": 30,
+    "total": -37.4939,
+    "mean": -1.2497966666666664,
+    "wr": 0.4,
+    "pf": 0.6950599812939694,
+    "first": "2026-04-01T22:40:51+00:00",
+    "last": "2026-12-20T22:35:25+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "crypto_winners",
+    "n": 50,
+    "total": -77.4197,
+    "mean": -1.548394,
+    "wr": 0.34,
+    "pf": 0.23801757822111555,
+    "first": "2026-12-02T12:32:51+00:00",
+    "last": "2026-12-19T09:25:47+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "stochrsi_macd_combo",
+    "n": 152,
+    "total": -89.85759999999999,
+    "mean": -0.5911684210526316,
+    "wr": 0.26973684210526316,
+    "pf": 0.6415158547498024,
+    "first": "2026-04-01T13:14:03+00:00",
+    "last": "2026-12-21T09:29:48+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "MomentumEMA",
+    "n": 73,
+    "total": -153.2781,
+    "mean": -2.0997,
+    "wr": 0.0,
+    "pf": 0.0,
+    "first": "2026-12-22T16:25:24+00:00",
+    "last": "2026-12-22T16:25:24+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "unknown",
+    "n": 276,
+    "total": -218.3878,
+    "mean": -0.7912601449275363,
+    "wr": 0.2971014492753623,
+    "pf": 0.67644665242103,
+    "first": "2026-03-02T05:19:01.005531+00:00",
+    "last": "2026-12-22T16:25:24+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "luxalgo_confluence",
+    "n": 4811,
+    "total": -641.4721,
+    "mean": -0.1333344626896695,
+    "wr": 0.41155684888796507,
+    "pf": 0.9112186931767139,
+    "first": "2026-05-27T03:48:27.051015+00:00",
+    "last": "2026-12-22T16:25:24+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "donchian-stock-breakout",
+    "n": 48,
+    "total": 84.8101,
+    "mean": 1.7668770833333334,
+    "wr": 0.5625,
+    "pf": 1.6513857580098237,
+    "first": "2026-03-09T23:22:37+00:00",
+    "last": "2026-12-21T22:55:44+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "vol-contraction-scout",
+    "n": 70,
+    "total": 56.193999999999996,
+    "mean": 0.8027714285714285,
+    "wr": 0.45714285714285713,
+    "pf": 1.4036107627621415,
+    "first": "2026-03-17T14:31:33+00:00",
+    "last": "2026-12-21T18:13:39+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "Breakout Momentum",
+    "n": 38,
+    "total": 49.69,
+    "mean": 1.3076315789473683,
+    "wr": 0.6578947368421053,
+    "pf": 2.0395397489539753,
+    "first": "2026-03-19T20:16:51+00:00",
+    "last": "2026-05-11T04:20:09+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "rs-breakout-scout",
+    "n": 55,
+    "total": 33.922200000000004,
+    "mean": 0.6167672727272728,
+    "wr": 0.4727272727272727,
+    "pf": 1.4150139165009936,
+    "first": "2026-03-12T15:24:50+00:00",
+    "last": "2026-11-27T15:53:05+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "Bollinger MR",
+    "n": 57,
+    "total": 28.18,
+    "mean": 0.4943859649122807,
+    "wr": 0.45614035087719296,
+    "pf": 1.3661642411642412,
+    "first": "2026-02-21T06:53:04+00:00",
+    "last": "2026-05-06T04:18:41+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "vwap-reversion-scout",
+    "n": 33,
+    "total": 21.118899999999993,
+    "mean": 0.6399666666666665,
+    "wr": 0.48484848484848486,
+    "pf": 1.192447500193642,
+    "first": "2026-03-19T19:49:37+00:00",
+    "last": "2026-12-18T17:54:52+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "macd-hidden-div-scout",
+    "n": 44,
+    "total": 2.941799999999998,
+    "mean": 0.06685909090909087,
+    "wr": 0.45454545454545453,
+    "pf": 1.039034811281323,
+    "first": "2026-03-09T23:22:37+00:00",
+    "last": "2026-12-17T19:18:50+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "quality-momentum-scout",
+    "n": 31,
+    "total": -2.3050999999999995,
+    "mean": -0.07435806451612902,
+    "wr": 0.45161290322580644,
+    "pf": 0.9383605417619297,
+    "first": "2026-02-27T14:43:26+00:00",
+    "last": "2026-12-01T14:29:42+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "top_gainers_momentum",
+    "n": 33,
+    "total": -2.3700000000000006,
+    "mean": -0.07181818181818184,
+    "wr": 0.09090909090909091,
+    "pf": 0.8756558237145852,
+    "first": "2026-04-17T00:16:31+00:00",
+    "last": "2026-12-22T16:25:24+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "Classic Momentum",
+    "n": 46,
+    "total": -16.190000000000005,
+    "mean": -0.35195652173913056,
+    "wr": 0.41304347826086957,
+    "pf": 0.8459269128283213,
+    "first": "2026-02-17T20:13:13+00:00",
+    "last": "2026-05-22T04:24:10+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "quality-minus-junk",
+    "n": 57,
+    "total": -19.354,
+    "mean": -0.3395438596491228,
+    "wr": 0.49122807017543857,
+    "pf": 0.7750907876005927,
+    "first": "2026-02-21T07:08:50+00:00",
+    "last": "2026-12-17T19:18:50+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "adx-trend-scout",
+    "n": 53,
+    "total": -20.245900000000002,
+    "mean": -0.38199811320754723,
+    "wr": 0.4339622641509434,
+    "pf": 0.8466787682441883,
+    "first": "2026-03-24T14:51:06+00:00",
+    "last": "2026-12-15T14:43:48+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "momentum-factor",
+    "n": 85,
+    "total": -27.8266,
+    "mean": -0.32737176470588236,
+    "wr": 0.4470588235294118,
+    "pf": 0.852544930804759,
+    "first": "2026-03-13T18:17:19+00:00",
+    "last": "2026-12-22T15:14:25+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "price-accel-scout",
+    "n": 45,
+    "total": -36.484899999999996,
+    "mean": -0.8107755555555555,
+    "wr": 0.3333333333333333,
+    "pf": 0.6985638264033529,
+    "first": "2026-03-19T13:38:32+00:00",
+    "last": "2026-12-22T14:38:54+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "stoch-rsi-scout",
+    "n": 49,
+    "total": -43.8014,
+    "mean": -0.8939061224489796,
+    "wr": 0.4489795918367347,
+    "pf": 0.5865393601004356,
+    "first": "2026-03-12T13:45:48+00:00",
+    "last": "2026-12-17T21:11:42+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "rsi-divergence-scout",
+    "n": 45,
+    "total": -73.2672,
+    "mean": -1.62816,
+    "wr": 0.37777777777777777,
+    "pf": 0.4831628229826744,
+    "first": "2026-03-09T23:22:37+00:00",
+    "last": "2026-12-21T14:55:01+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "penny_stock_picks",
+    "n": 81,
+    "total": -975.0645000000001,
+    "mean": -12.037833333333333,
+    "wr": 0.07407407407407407,
+    "pf": 0.15662620902609742,
+    "first": "2026-12-16T16:06:04.239172+00:00",
+    "last": "2026-12-22T15:53:23.487505+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "rs-breakout-scout",
+    "n": 86,
+    "total": 51.0128,
+    "mean": 0.5931720930232558,
+    "wr": 0.5581395348837209,
+    "pf": 1.6162685483510493,
+    "first": "2026-02-26T14:52:19+00:00",
+    "last": "2026-12-10T14:33:19+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "adx-trend-scout",
+    "n": 46,
+    "total": 12.543500000000002,
+    "mean": 0.27268478260869566,
+    "wr": 0.5217391304347826,
+    "pf": 1.4453925035862911,
+    "first": "2026-04-15T14:37:40+00:00",
+    "last": "2026-12-08T16:40:46+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "rsi-divergence-scout",
+    "n": 57,
+    "total": 1.4636,
+    "mean": 0.025677192982456142,
+    "wr": 0.40350877192982454,
+    "pf": 1.0162738127933337,
+    "first": "2026-03-17T15:55:02+00:00",
+    "last": "2026-12-17T19:18:50+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "momentum-factor",
+    "n": 34,
+    "total": -0.32850000000000046,
+    "mean": -0.009661764705882366,
+    "wr": 0.5,
+    "pf": 0.9905764839527704,
+    "first": "2026-03-12T13:45:48+00:00",
+    "last": "2026-11-18T14:36:07+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "intermarket-flow-scout",
+    "n": 110,
+    "total": -8.386199999999999,
+    "mean": -0.0762381818181818,
+    "wr": 0.44545454545454544,
+    "pf": 0.9349857082055133,
+    "first": "2026-03-12T13:45:48+00:00",
+    "last": "2026-12-10T15:28:40+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "quality-minus-junk",
+    "n": 42,
+    "total": -9.6798,
+    "mean": -0.23047142857142858,
+    "wr": 0.3333333333333333,
+    "pf": 0.7997252372104956,
+    "first": "2026-02-26T14:52:19+00:00",
+    "last": "2026-10-22T14:49:06+00:00"
+   },
+   {
+    "asset_class": "FOREX",
+    "strategy": "london-breakout-scout",
+    "n": 64,
+    "total": -5.3568,
+    "mean": -0.0837,
+    "wr": 0.390625,
+    "pf": 0.6741070613786936,
+    "first": "2026-03-11T09:20:41+00:00",
+    "last": "2026-08-10T13:30:24+00:00"
+   },
+   {
+    "asset_class": "FOREX",
+    "strategy": "Breakout Momentum",
+    "n": 37,
+    "total": -16.91,
+    "mean": -0.457027027027027,
+    "wr": 0.40540540540540543,
+    "pf": 0.39585566273669176,
+    "first": "2026-03-20T04:07:19+00:00",
+    "last": "2026-05-11T04:20:09+00:00"
+   },
+   {
+    "asset_class": "FOREX",
+    "strategy": "forex_zscore_200d_fade",
+    "n": 33,
+    "total": -23.197200000000002,
+    "mean": -0.7029454545454547,
+    "wr": 0.09090909090909091,
+    "pf": 0.07338701946122136,
+    "first": "2026-12-06T11:17:29.453709+00:00",
+    "last": "2026-12-22T16:25:24+00:00"
+   }
+  ],
+  "raw_n_ge_30": [
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "momentum_breakout",
+    "n": 129,
+    "total": 81.05610000000001,
+    "mean": 0.6283418604651164,
+    "wr": 0.4806201550387597,
+    "pf": 1.1794336874732836,
+    "first": "2026-05-10T16:34:20+00:00",
+    "last": "2026-11-05T18:08:37+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "prediction_market_consensus",
+    "n": 79,
+    "total": 59.2973,
+    "mean": 0.7505987341772152,
+    "wr": 0.6455696202531646,
+    "pf": 2.0126302774869913,
+    "first": "2026-12-14T20:59:35.458165+00:00",
+    "last": "2026-12-22T08:59:50.859760+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "bb-squeeze-breakout-scout",
+    "n": 33,
+    "total": 4.567199999999998,
+    "mean": 0.13839999999999994,
+    "wr": 0.45454545454545453,
+    "pf": 1.0642082014758665,
+    "first": "2026-04-19T07:34:27+00:00",
+    "last": "2026-12-03T05:21:21+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "bollinger-squeeze",
+    "n": 52,
+    "total": -1.6430000000000016,
+    "mean": -0.03159615384615388,
+    "wr": 0.46153846153846156,
+    "pf": 0.9884615033474281,
+    "first": "2026-02-23T07:16:37+00:00",
+    "last": "2026-12-03T06:15:01+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "funding-rate-reversal",
+    "n": 30,
+    "total": -37.4939,
+    "mean": -1.2497966666666664,
+    "wr": 0.4,
+    "pf": 0.6950599812939694,
+    "first": "2026-04-01T22:40:51+00:00",
+    "last": "2026-12-20T22:35:25+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "crypto_winners",
+    "n": 50,
+    "total": -77.4197,
+    "mean": -1.548394,
+    "wr": 0.34,
+    "pf": 0.23801757822111555,
+    "first": "2026-12-02T12:32:51+00:00",
+    "last": "2026-12-19T09:25:47+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "stochrsi_macd_combo",
+    "n": 152,
+    "total": -89.85759999999999,
+    "mean": -0.5911684210526316,
+    "wr": 0.26973684210526316,
+    "pf": 0.6415158547498024,
+    "first": "2026-04-01T13:14:03+00:00",
+    "last": "2026-12-21T09:29:48+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "MomentumEMA",
+    "n": 73,
+    "total": -153.2781,
+    "mean": -2.0997,
+    "wr": 0.0,
+    "pf": 0.0,
+    "first": "2026-12-22T16:25:24+00:00",
+    "last": "2026-12-22T16:25:24+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "unknown",
+    "n": 277,
+    "total": -252.81429999999997,
+    "mean": -0.9126870036101082,
+    "wr": 0.296028880866426,
+    "pf": 0.6436190412823126,
+    "first": "2026-03-02T05:19:01.005531+00:00",
+    "last": "2026-12-22T16:25:24+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "luxalgo_confluence",
+    "n": 4812,
+    "total": -740.5717999999999,
+    "mean": -0.15390103906899416,
+    "wr": 0.4114713216957606,
+    "pf": 0.8988898430201626,
+    "first": "2026-05-27T03:48:27.051015+00:00",
+    "last": "2026-12-22T16:25:24+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "donchian-stock-breakout",
+    "n": 48,
+    "total": 84.8101,
+    "mean": 1.7668770833333334,
+    "wr": 0.5625,
+    "pf": 1.6513857580098237,
+    "first": "2026-03-09T23:22:37+00:00",
+    "last": "2026-12-21T22:55:44+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "vol-contraction-scout",
+    "n": 70,
+    "total": 56.193999999999996,
+    "mean": 0.8027714285714285,
+    "wr": 0.45714285714285713,
+    "pf": 1.4036107627621415,
+    "first": "2026-03-17T14:31:33+00:00",
+    "last": "2026-12-21T18:13:39+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "Breakout Momentum",
+    "n": 38,
+    "total": 49.69,
+    "mean": 1.3076315789473683,
+    "wr": 0.6578947368421053,
+    "pf": 2.0395397489539753,
+    "first": "2026-03-19T20:16:51+00:00",
+    "last": "2026-05-11T04:20:09+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "rs-breakout-scout",
+    "n": 55,
+    "total": 33.922200000000004,
+    "mean": 0.6167672727272728,
+    "wr": 0.4727272727272727,
+    "pf": 1.4150139165009936,
+    "first": "2026-03-12T15:24:50+00:00",
+    "last": "2026-11-27T15:53:05+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "Bollinger MR",
+    "n": 57,
+    "total": 28.18,
+    "mean": 0.4943859649122807,
+    "wr": 0.45614035087719296,
+    "pf": 1.3661642411642412,
+    "first": "2026-02-21T06:53:04+00:00",
+    "last": "2026-05-06T04:18:41+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "vwap-reversion-scout",
+    "n": 33,
+    "total": 21.118899999999993,
+    "mean": 0.6399666666666665,
+    "wr": 0.48484848484848486,
+    "pf": 1.192447500193642,
+    "first": "2026-03-19T19:49:37+00:00",
+    "last": "2026-12-18T17:54:52+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "macd-hidden-div-scout",
+    "n": 44,
+    "total": 2.941799999999998,
+    "mean": 0.06685909090909087,
+    "wr": 0.45454545454545453,
+    "pf": 1.039034811281323,
+    "first": "2026-03-09T23:22:37+00:00",
+    "last": "2026-12-17T19:18:50+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "quality-momentum-scout",
+    "n": 31,
+    "total": -2.3050999999999995,
+    "mean": -0.07435806451612902,
+    "wr": 0.45161290322580644,
+    "pf": 0.9383605417619297,
+    "first": "2026-02-27T14:43:26+00:00",
+    "last": "2026-12-01T14:29:42+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "top_gainers_momentum",
+    "n": 33,
+    "total": -2.3700000000000006,
+    "mean": -0.07181818181818184,
+    "wr": 0.09090909090909091,
+    "pf": 0.8756558237145852,
+    "first": "2026-04-17T00:16:31+00:00",
+    "last": "2026-12-22T16:25:24+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "Classic Momentum",
+    "n": 46,
+    "total": -16.190000000000005,
+    "mean": -0.35195652173913056,
+    "wr": 0.41304347826086957,
+    "pf": 0.8459269128283213,
+    "first": "2026-02-17T20:13:13+00:00",
+    "last": "2026-05-22T04:24:10+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "quality-minus-junk",
+    "n": 57,
+    "total": -19.354,
+    "mean": -0.3395438596491228,
+    "wr": 0.49122807017543857,
+    "pf": 0.7750907876005927,
+    "first": "2026-02-21T07:08:50+00:00",
+    "last": "2026-12-17T19:18:50+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "adx-trend-scout",
+    "n": 53,
+    "total": -20.245900000000002,
+    "mean": -0.38199811320754723,
+    "wr": 0.4339622641509434,
+    "pf": 0.8466787682441883,
+    "first": "2026-03-24T14:51:06+00:00",
+    "last": "2026-12-15T14:43:48+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "momentum-factor",
+    "n": 85,
+    "total": -27.8266,
+    "mean": -0.32737176470588236,
+    "wr": 0.4470588235294118,
+    "pf": 0.852544930804759,
+    "first": "2026-03-13T18:17:19+00:00",
+    "last": "2026-12-22T15:14:25+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "price-accel-scout",
+    "n": 45,
+    "total": -36.484899999999996,
+    "mean": -0.8107755555555555,
+    "wr": 0.3333333333333333,
+    "pf": 0.6985638264033529,
+    "first": "2026-03-19T13:38:32+00:00",
+    "last": "2026-12-22T14:38:54+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "stoch-rsi-scout",
+    "n": 49,
+    "total": -43.8014,
+    "mean": -0.8939061224489796,
+    "wr": 0.4489795918367347,
+    "pf": 0.5865393601004356,
+    "first": "2026-03-12T13:45:48+00:00",
+    "last": "2026-12-17T21:11:42+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "rsi-divergence-scout",
+    "n": 45,
+    "total": -73.2672,
+    "mean": -1.62816,
+    "wr": 0.37777777777777777,
+    "pf": 0.4831628229826744,
+    "first": "2026-03-09T23:22:37+00:00",
+    "last": "2026-12-21T14:55:01+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "penny_stock_picks",
+    "n": 81,
+    "total": -975.0645000000001,
+    "mean": -12.037833333333333,
+    "wr": 0.07407407407407407,
+    "pf": 0.15662620902609742,
+    "first": "2026-12-16T16:06:04.239172+00:00",
+    "last": "2026-12-22T15:53:23.487505+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "rs-breakout-scout",
+    "n": 86,
+    "total": 51.0128,
+    "mean": 0.5931720930232558,
+    "wr": 0.5581395348837209,
+    "pf": 1.6162685483510493,
+    "first": "2026-02-26T14:52:19+00:00",
+    "last": "2026-12-10T14:33:19+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "adx-trend-scout",
+    "n": 46,
+    "total": 12.543500000000002,
+    "mean": 0.27268478260869566,
+    "wr": 0.5217391304347826,
+    "pf": 1.4453925035862911,
+    "first": "2026-04-15T14:37:40+00:00",
+    "last": "2026-12-08T16:40:46+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "rsi-divergence-scout",
+    "n": 57,
+    "total": 1.4636,
+    "mean": 0.025677192982456142,
+    "wr": 0.40350877192982454,
+    "pf": 1.0162738127933337,
+    "first": "2026-03-17T15:55:02+00:00",
+    "last": "2026-12-17T19:18:50+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "momentum-factor",
+    "n": 34,
+    "total": -0.32850000000000046,
+    "mean": -0.009661764705882366,
+    "wr": 0.5,
+    "pf": 0.9905764839527704,
+    "first": "2026-03-12T13:45:48+00:00",
+    "last": "2026-11-18T14:36:07+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "intermarket-flow-scout",
+    "n": 110,
+    "total": -8.386199999999999,
+    "mean": -0.0762381818181818,
+    "wr": 0.44545454545454544,
+    "pf": 0.9349857082055133,
+    "first": "2026-03-12T13:45:48+00:00",
+    "last": "2026-12-10T15:28:40+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "quality-minus-junk",
+    "n": 42,
+    "total": -9.6798,
+    "mean": -0.23047142857142858,
+    "wr": 0.3333333333333333,
+    "pf": 0.7997252372104956,
+    "first": "2026-02-26T14:52:19+00:00",
+    "last": "2026-10-22T14:49:06+00:00"
+   },
+   {
+    "asset_class": "FOREX",
+    "strategy": "london-breakout-scout",
+    "n": 64,
+    "total": -5.3568,
+    "mean": -0.0837,
+    "wr": 0.390625,
+    "pf": 0.6741070613786936,
+    "first": "2026-03-11T09:20:41+00:00",
+    "last": "2026-08-10T13:30:24+00:00"
+   },
+   {
+    "asset_class": "FOREX",
+    "strategy": "Breakout Momentum",
+    "n": 37,
+    "total": -16.91,
+    "mean": -0.457027027027027,
+    "wr": 0.40540540540540543,
+    "pf": 0.39585566273669176,
+    "first": "2026-03-20T04:07:19+00:00",
+    "last": "2026-05-11T04:20:09+00:00"
+   },
+   {
+    "asset_class": "FOREX",
+    "strategy": "forex_zscore_200d_fade",
+    "n": 33,
+    "total": -23.197200000000002,
+    "mean": -0.7029454545454547,
+    "wr": 0.09090909090909091,
+    "pf": 0.07338701946122136,
+    "first": "2026-12-06T11:17:29.453709+00:00",
+    "last": "2026-12-22T16:25:24+00:00"
+   }
+  ],
+  "raw_ungated_top5": {
+   "BOND": [
+    {
+     "strategy": "bond_tlt_trend_vol_scaled",
+     "n": 1,
+     "total": 2.95,
+     "mean": 2.95,
+     "wr": 1.0
+    },
+    {
+     "strategy": "vwap-reversion-scout",
+     "n": 1,
+     "total": 0.51,
+     "mean": 0.507,
+     "wr": 1.0
+    },
+    {
+     "strategy": "pairs-trading",
+     "n": 2,
+     "total": 0.25,
+     "mean": 0.124,
+     "wr": 0.5
+    },
+    {
+     "strategy": "ema_stack_momentum",
+     "n": 1,
+     "total": 0.08,
+     "mean": 0.081,
+     "wr": 1.0
+    },
+    {
+     "strategy": "adx-trend-scout",
+     "n": 5,
+     "total": -0.04,
+     "mean": -0.008,
+     "wr": 0.4
+    }
+   ],
+   "COMMODITY": [
+    {
+     "strategy": "commodity_momentum",
+     "n": 4,
+     "total": 13.39,
+     "mean": 3.348,
+     "wr": 1.0
+    },
+    {
+     "strategy": "feature_signals",
+     "n": 1,
+     "total": 1.3,
+     "mean": 1.299,
+     "wr": 1.0
+    },
+    {
+     "strategy": "commodity_rsi_divergence",
+     "n": 4,
+     "total": -2.55,
+     "mean": -0.638,
+     "wr": 0.25
+    },
+    {
+     "strategy": "commodity_cross_momentum_winner",
+     "n": 3,
+     "total": -14.26,
+     "mean": -4.755,
+     "wr": 0.0
+    }
+   ],
+   "CRYPTO": [
+    {
+     "strategy": "strong consensus (alpha_engine, kimi)",
+     "n": 8,
+     "total": 1010.04,
+     "mean": 126.255,
+     "wr": 0.875
+    },
+    {
+     "strategy": "super consensus (claude_gainer_st, kimi, luxalgo_filters)",
+     "n": 6,
+     "total": 497.56,
+     "mean": 82.926,
+     "wr": 0.667
+    },
+    {
+     "strategy": "moderate consensus (genome, incubator_fwd, kimi)",
+     "n": 3,
+     "total": 492.14,
+     "mean": 164.047,
+     "wr": 0.333
+    },
+    {
+     "strategy": "moderate consensus (incubator_fwd, kimi, genome)",
+     "n": 2,
+     "total": 403.63,
+     "mean": 201.814,
+     "wr": 0.5
+    },
+    {
+     "strategy": "super consensus (alpha_engine, coinglass_strategies, quan_engine)",
+     "n": 1,
+     "total": 304.28,
+     "mean": 304.279,
+     "wr": 1.0
+    }
+   ],
+   "EQUITY": [
+    {
+     "strategy": "donchian-stock-breakout",
+     "n": 48,
+     "total": 84.81,
+     "mean": 1.767,
+     "wr": 0.562
+    },
+    {
+     "strategy": "vol-contraction-scout",
+     "n": 70,
+     "total": 56.19,
+     "mean": 0.803,
+     "wr": 0.457
+    },
+    {
+     "strategy": "Breakout Momentum",
+     "n": 38,
+     "total": 49.69,
+     "mean": 1.308,
+     "wr": 0.658
+    },
+    {
+     "strategy": "smart_money_accumulation",
+     "n": 4,
+     "total": 46.21,
+     "mean": 11.552,
+     "wr": 0.75
+    },
+    {
+     "strategy": "gap-and-go-stocks",
+     "n": 23,
+     "total": 45.58,
+     "mean": 1.982,
+     "wr": 0.478
+    }
+   ],
+   "ETF": [
+    {
+     "strategy": "rs-breakout-scout",
+     "n": 86,
+     "total": 51.01,
+     "mean": 0.593,
+     "wr": 0.558
+    },
+    {
+     "strategy": "vwap-reversion-scout",
+     "n": 17,
+     "total": 15.77,
+     "mean": 0.928,
+     "wr": 0.647
+    },
+    {
+     "strategy": "volume-anomaly-scout",
+     "n": 4,
+     "total": 13.52,
+     "mean": 3.38,
+     "wr": 1.0
+    },
+    {
+     "strategy": "adx-trend-scout",
+     "n": 46,
+     "total": 12.54,
+     "mean": 0.273,
+     "wr": 0.522
+    },
+    {
+     "strategy": "vix-mean-rev-scout",
+     "n": 9,
+     "total": 8.71,
+     "mean": 0.968,
+     "wr": 0.444
+    }
+   ],
+   "FOREX": [
+    {
+     "strategy": "MeanReversionBB",
+     "n": 29,
+     "total": 7.98,
+     "mean": 0.275,
+     "wr": 0.241
+    },
+    {
+     "strategy": "forex-rsi-ema-scout",
+     "n": 22,
+     "total": 3.49,
+     "mean": 0.159,
+     "wr": 0.545
+    },
+    {
+     "strategy": "stochrsi_macd_combo",
+     "n": 1,
+     "total": 2.98,
+     "mean": 2.98,
+     "wr": 1.0
+    },
+    {
+     "strategy": "Bollinger MR",
+     "n": 16,
+     "total": 2.8,
+     "mean": 0.175,
+     "wr": 0.688
+    },
+    {
+     "strategy": "unknown",
+     "n": 28,
+     "total": 1.1,
+     "mean": 0.039,
+     "wr": 0.393
+    }
+   ],
+   "FUTURES": [
+    {
+     "strategy": "futures_tsmom_winner",
+     "n": 5,
+     "total": -7.86,
+     "mean": -1.572,
+     "wr": 0.4
+    }
+   ]
+  }
+ },
+ "scenarios": {
+  "CRYPTO | top1 exclusive": {
+   "buckets": [
+    "CRYPTO::momentum_breakout"
+   ],
+   "n_buckets": 1,
+   "n_trades": 129,
+   "win_rate_pct": 48.06,
+   "profit_factor": 1.1794,
+   "mean_trade_pct": 0.6283,
+   "best_trade_pct": 11.5637,
+   "worst_trade_pct": -11.5962,
+   "final_1000": 1536.84,
+   "final_5000": 7684.19,
+   "total_return_pct": 53.68,
+   "fixed_stake_1000": 1810.56,
+   "fixed_stake_5000": 9052.81,
+   "max_drawdown_pct": 82.72,
+   "sharpe_annualized": 1.3127,
+   "cagr_pct": 140.19,
+   "first_trade": "2026-05-10",
+   "last_trade": "2026-11-05",
+   "days": 179,
+   "month_end_1000": {
+    "2026-05-31": 1087.01,
+    "2026-06-30": 1087.01,
+    "2026-07-31": 1087.01,
+    "2026-08-31": 2314.35,
+    "2026-09-30": 7554.17,
+    "2026-10-31": 2580.22,
+    "2026-11-30": 1536.84
+   },
+   "per_bucket": [
+    {
+     "asset_class": "CRYPTO",
+     "strategy": "momentum_breakout",
+     "n": 129,
+     "first": "2026-05-10 16:34:20+00:00",
+     "last": "2026-11-05 18:08:37+00:00",
+     "final_at_1000": 1536.84,
+     "final_at_5000": 7684.19,
+     "return_pct": 53.6837,
+     "sum_pnl_pct": 81.0561
+    }
+   ]
+  },
+  "CRYPTO | top3 exclusive": {
+   "buckets": [
+    "CRYPTO::momentum_breakout",
+    "CRYPTO::prediction_market_consensus",
+    "CRYPTO::bb-squeeze-breakout-scout"
+   ],
+   "n_buckets": 3,
+   "n_trades": 241,
+   "win_rate_pct": 53.11,
+   "profit_factor": 1.2493,
+   "mean_trade_pct": 0.6013,
+   "best_trade_pct": 12.6977,
+   "worst_trade_pct": -11.5962,
+   "final_1000": 1437.67,
+   "final_5000": 7188.36,
+   "total_return_pct": 43.77,
+   "fixed_stake_1000": 1483.07,
+   "fixed_stake_5000": 7415.34,
+   "max_drawdown_pct": 68.53,
+   "sharpe_annualized": 0.9822,
+   "cagr_pct": 70.99,
+   "first_trade": "2026-04-19",
+   "last_trade": "2026-12-22",
+   "days": 247,
+   "month_end_1000": {
+    "2026-04-30": 991.71,
+    "2026-05-31": 1039.99,
+    "2026-06-30": 994.68,
+    "2026-07-31": 1071.23,
+    "2026-08-31": 1498.07,
+    "2026-09-30": 3302.86,
+    "2026-10-31": 1593.33,
+    "2026-11-30": 1198.88,
+    "2026-12-31": 1437.67
+   },
+   "per_bucket": [
+    {
+     "asset_class": "CRYPTO",
+     "strategy": "momentum_breakout",
+     "n": 129,
+     "first": "2026-05-10 16:34:20+00:00",
+     "last": "2026-11-05 18:08:37+00:00",
+     "final_at_1000": 512.28,
+     "final_at_5000": 2561.4,
+     "return_pct": 53.6837,
+     "sum_pnl_pct": 81.0561
+    },
+    {
+     "asset_class": "CRYPTO",
+     "strategy": "prediction_market_consensus",
+     "n": 79,
+     "first": "2026-12-14 20:59:35.458165+00:00",
+     "last": "2026-12-22 08:59:50.859760+00:00",
+     "final_at_1000": 591.1,
+     "final_at_5000": 2955.52,
+     "return_pct": 77.331,
+     "sum_pnl_pct": 59.2973
+    },
+    {
+     "asset_class": "CRYPTO",
+     "strategy": "bb-squeeze-breakout-scout",
+     "n": 33,
+     "first": "2026-04-19 07:34:27+00:00",
+     "last": "2026-12-03 05:21:21+00:00",
+     "final_at_1000": 334.29,
+     "final_at_5000": 1671.45,
+     "return_pct": 0.2867,
+     "sum_pnl_pct": 4.5672
+    }
+   ]
+  },
+  "EQUITY | top1 exclusive": {
+   "buckets": [
+    "EQUITY::donchian-stock-breakout"
+   ],
+   "n_buckets": 1,
+   "n_trades": 48,
+   "win_rate_pct": 56.25,
+   "profit_factor": 1.6514,
+   "mean_trade_pct": 1.7669,
+   "best_trade_pct": 19.489,
+   "worst_trade_pct": -22.5926,
+   "final_1000": 1968.63,
+   "final_5000": 9843.14,
+   "total_return_pct": 96.86,
+   "fixed_stake_1000": 1848.1,
+   "fixed_stake_5000": 9240.51,
+   "max_drawdown_pct": 40.81,
+   "sharpe_annualized": 1.538,
+   "cagr_pct": 137.37,
+   "first_trade": "2026-03-09",
+   "last_trade": "2026-12-21",
+   "days": 286,
+   "month_end_1000": {
+    "2026-03-31": 1031.17,
+    "2026-04-30": 1737.2,
+    "2026-05-31": 2248.25,
+    "2026-06-30": 1914.13,
+    "2026-07-31": 1680.59,
+    "2026-08-31": 1966.36,
+    "2026-09-30": 1997.26,
+    "2026-10-31": 2057.62,
+    "2026-11-30": 1984.84,
+    "2026-12-31": 1968.63
+   },
+   "per_bucket": [
+    {
+     "asset_class": "EQUITY",
+     "strategy": "donchian-stock-breakout",
+     "n": 48,
+     "first": "2026-03-09 23:22:37+00:00",
+     "last": "2026-12-21 22:55:44+00:00",
+     "final_at_1000": 1968.63,
+     "final_at_5000": 9843.14,
+     "return_pct": 96.8628,
+     "sum_pnl_pct": 84.8101
+    }
+   ]
+  },
+  "EQUITY | top3 exclusive": {
+   "buckets": [
+    "EQUITY::donchian-stock-breakout",
+    "EQUITY::vol-contraction-scout",
+    "EQUITY::Breakout Momentum"
+   ],
+   "n_buckets": 3,
+   "n_trades": 156,
+   "win_rate_pct": 53.85,
+   "profit_factor": 1.6011,
+   "mean_trade_pct": 1.2224,
+   "best_trade_pct": 19.489,
+   "worst_trade_pct": -22.5926,
+   "final_1000": 1704.75,
+   "final_5000": 8523.74,
+   "total_return_pct": 70.47,
+   "fixed_stake_1000": 1635.65,
+   "fixed_stake_5000": 8178.23,
+   "max_drawdown_pct": 17.31,
+   "sharpe_annualized": 1.9925,
+   "cagr_pct": 97.54,
+   "first_trade": "2026-03-09",
+   "last_trade": "2026-12-21",
+   "days": 286,
+   "month_end_1000": {
+    "2026-03-31": 1359.83,
+    "2026-04-30": 1507.28,
+    "2026-05-31": 1787.96,
+    "2026-06-30": 1709.27,
+    "2026-07-31": 1646.2,
+    "2026-08-31": 1733.28,
+    "2026-09-30": 1656.43,
+    "2026-10-31": 1660.39,
+    "2026-11-30": 1612.24,
+    "2026-12-31": 1704.75
+   },
+   "per_bucket": [
+    {
+     "asset_class": "EQUITY",
+     "strategy": "donchian-stock-breakout",
+     "n": 48,
+     "first": "2026-03-09 23:22:37+00:00",
+     "last": "2026-12-21 22:55:44+00:00",
+     "final_at_1000": 656.21,
+     "final_at_5000": 3281.05,
+     "return_pct": 96.8628,
+     "sum_pnl_pct": 84.8101
+    },
+    {
+     "asset_class": "EQUITY",
+     "strategy": "vol-contraction-scout",
+     "n": 70,
+     "first": "2026-03-17 14:31:33+00:00",
+     "last": "2026-12-21 18:13:39+00:00",
+     "final_at_1000": 520.66,
+     "final_at_5000": 2603.3,
+     "return_pct": 56.1978,
+     "sum_pnl_pct": 56.194
+    },
+    {
+     "asset_class": "EQUITY",
+     "strategy": "Breakout Momentum",
+     "n": 38,
+     "first": "2026-03-19 20:16:51+00:00",
+     "last": "2026-05-11 04:20:09+00:00",
+     "final_at_1000": 527.88,
+     "final_at_5000": 2639.39,
+     "return_pct": 58.3636,
+     "sum_pnl_pct": 49.69
+    }
+   ]
+  },
+  "ETF | top1 exclusive": {
+   "buckets": [
+    "ETF::rs-breakout-scout"
+   ],
+   "n_buckets": 1,
+   "n_trades": 86,
+   "win_rate_pct": 55.81,
+   "profit_factor": 1.6163,
+   "mean_trade_pct": 0.5932,
+   "best_trade_pct": 6.4652,
+   "worst_trade_pct": -10.3462,
+   "final_1000": 1605.55,
+   "final_5000": 8027.73,
+   "total_return_pct": 60.55,
+   "fixed_stake_1000": 1510.13,
+   "fixed_stake_5000": 7550.64,
+   "max_drawdown_pct": 19.1,
+   "sharpe_annualized": 1.8415,
+   "cagr_pct": 82.99,
+   "first_trade": "2026-02-26",
+   "last_trade": "2026-12-10",
+   "days": 286,
+   "month_end_1000": {
+    "2026-02-28": 995.82,
+    "2026-03-31": 995.82,
+    "2026-04-30": 1326.71,
+    "2026-05-31": 1585.11,
+    "2026-06-30": 1522.73,
+    "2026-07-31": 1468.62,
+    "2026-08-31": 1352.45,
+    "2026-09-30": 1378.62,
+    "2026-10-31": 1562.07,
+    "2026-11-30": 1624.44,
+    "2026-12-31": 1605.55
+   },
+   "per_bucket": [
+    {
+     "asset_class": "ETF",
+     "strategy": "rs-breakout-scout",
+     "n": 86,
+     "first": "2026-02-26 14:52:19+00:00",
+     "last": "2026-12-10 14:33:19+00:00",
+     "final_at_1000": 1605.55,
+     "final_at_5000": 8027.73,
+     "return_pct": 60.5547,
+     "sum_pnl_pct": 51.0128
+    }
+   ]
+  },
+  "ETF | top3 exclusive": {
+   "buckets": [
+    "ETF::rs-breakout-scout",
+    "ETF::adx-trend-scout",
+    "ETF::rsi-divergence-scout"
+   ],
+   "n_buckets": 3,
+   "n_trades": 189,
+   "win_rate_pct": 50.26,
+   "profit_factor": 1.3237,
+   "mean_trade_pct": 0.344,
+   "best_trade_pct": 8.2721,
+   "worst_trade_pct": -10.3462,
+   "final_1000": 1235.98,
+   "final_5000": 6179.89,
+   "total_return_pct": 23.6,
+   "fixed_stake_1000": 1216.73,
+   "fixed_stake_5000": 6083.66,
+   "max_drawdown_pct": 9.84,
+   "sharpe_annualized": 1.4095,
+   "cagr_pct": 30.09,
+   "first_trade": "2026-02-26",
+   "last_trade": "2026-12-17",
+   "days": 294,
+   "month_end_1000": {
+    "2026-02-28": 998.61,
+    "2026-03-31": 961.95,
+    "2026-04-30": 1131.06,
+    "2026-05-31": 1252.0,
+    "2026-06-30": 1181.52,
+    "2026-07-31": 1165.17,
+    "2026-08-31": 1174.48,
+    "2026-09-30": 1183.71,
+    "2026-10-31": 1191.57,
+    "2026-11-30": 1219.21,
+    "2026-12-31": 1235.98
+   },
+   "per_bucket": [
+    {
+     "asset_class": "ETF",
+     "strategy": "rs-breakout-scout",
+     "n": 86,
+     "first": "2026-02-26 14:52:19+00:00",
+     "last": "2026-12-10 14:33:19+00:00",
+     "final_at_1000": 535.18,
+     "final_at_5000": 2675.91,
+     "return_pct": 60.5547,
+     "sum_pnl_pct": 51.0128
+    },
+    {
+     "asset_class": "ETF",
+     "strategy": "adx-trend-scout",
+     "n": 46,
+     "first": "2026-04-15 14:37:40+00:00",
+     "last": "2026-12-08 16:40:46+00:00",
+     "final_at_1000": 375.52,
+     "final_at_5000": 1877.61,
+     "return_pct": 12.6569,
+     "sum_pnl_pct": 12.5435
+    },
+    {
+     "asset_class": "ETF",
+     "strategy": "rsi-divergence-scout",
+     "n": 57,
+     "first": "2026-03-17 15:55:02+00:00",
+     "last": "2026-12-17 19:18:50+00:00",
+     "final_at_1000": 325.27,
+     "final_at_5000": 1626.36,
+     "return_pct": -2.4181,
+     "sum_pnl_pct": 1.4636
+    }
+   ]
+  },
+  "FOREX | top1 exclusive": {
+   "buckets": [
+    "FOREX::london-breakout-scout"
+   ],
+   "n_buckets": 1,
+   "n_trades": 64,
+   "win_rate_pct": 39.06,
+   "profit_factor": 0.6741,
+   "mean_trade_pct": -0.0837,
+   "best_trade_pct": 0.7484,
+   "worst_trade_pct": -1.4109,
+   "final_1000": 947.19,
+   "final_5000": 4735.95,
+   "total_return_pct": -5.28,
+   "fixed_stake_1000": 946.43,
+   "fixed_stake_5000": 4732.16,
+   "max_drawdown_pct": 6.97,
+   "sharpe_annualized": -2.0027,
+   "cagr_pct": -12.22,
+   "first_trade": "2026-03-11",
+   "last_trade": "2026-08-10",
+   "days": 152,
+   "month_end_1000": {
+    "2026-03-31": 986.37,
+    "2026-04-30": 986.37,
+    "2026-05-31": 975.23,
+    "2026-06-30": 956.06,
+    "2026-07-31": 933.58,
+    "2026-08-31": 947.19
+   },
+   "per_bucket": [
+    {
+     "asset_class": "FOREX",
+     "strategy": "london-breakout-scout",
+     "n": 64,
+     "first": "2026-03-11 09:20:41+00:00",
+     "last": "2026-08-10 13:30:24+00:00",
+     "final_at_1000": 947.19,
+     "final_at_5000": 4735.95,
+     "return_pct": -5.281,
+     "sum_pnl_pct": -5.3568
+    }
+   ]
+  },
+  "FOREX | top3 exclusive": {
+   "buckets": [
+    "FOREX::london-breakout-scout",
+    "FOREX::Breakout Momentum",
+    "FOREX::forex_zscore_200d_fade"
+   ],
+   "n_buckets": 3,
+   "n_trades": 134,
+   "win_rate_pct": 32.09,
+   "profit_factor": 0.3455,
+   "mean_trade_pct": -0.3393,
+   "best_trade_pct": 2.61,
+   "worst_trade_pct": -7.4848,
+   "final_1000": 859.66,
+   "final_5000": 4298.29,
+   "total_return_pct": -14.03,
+   "fixed_stake_1000": 848.45,
+   "fixed_stake_5000": 4242.27,
+   "max_drawdown_pct": 14.03,
+   "sharpe_annualized": -3.3342,
+   "cagr_pct": -17.55,
+   "first_trade": "2026-03-11",
+   "last_trade": "2026-12-22",
+   "days": 286,
+   "month_end_1000": {
+    "2026-03-31": 933.31,
+    "2026-04-30": 939.37,
+    "2026-05-31": 939.0,
+    "2026-06-30": 932.61,
+    "2026-07-31": 925.12,
+    "2026-08-31": 929.65,
+    "2026-09-30": 929.65,
+    "2026-10-31": 929.65,
+    "2026-11-30": 929.65,
+    "2026-12-31": 859.66
+   },
+   "per_bucket": [
+    {
+     "asset_class": "FOREX",
+     "strategy": "london-breakout-scout",
+     "n": 64,
+     "first": "2026-03-11 09:20:41+00:00",
+     "last": "2026-08-10 13:30:24+00:00",
+     "final_at_1000": 315.73,
+     "final_at_5000": 1578.65,
+     "return_pct": -5.281,
+     "sum_pnl_pct": -5.3568
+    },
+    {
+     "asset_class": "FOREX",
+     "strategy": "Breakout Momentum",
+     "n": 37,
+     "first": "2026-03-20 04:07:19+00:00",
+     "last": "2026-05-11 04:20:09+00:00",
+     "final_at_1000": 280.59,
+     "final_at_5000": 1402.95,
+     "return_pct": -15.8232,
+     "sum_pnl_pct": -16.91
+    },
+    {
+     "asset_class": "FOREX",
+     "strategy": "forex_zscore_200d_fade",
+     "n": 33,
+     "first": "2026-12-06 11:17:29.453709+00:00",
+     "last": "2026-12-22 16:25:24+00:00",
+     "final_at_1000": 263.34,
+     "final_at_5000": 1316.69,
+     "return_pct": -20.9984,
+     "sum_pnl_pct": -23.1972
+    }
+   ]
+  },
+  "BOND | top1 exclusive": {
+   "status": "INSUFFICIENT_N",
+   "n_trades_class": 44,
+   "max_n_strategy": 7,
+   "best_ungated": {
+    "strategy": "bond_tlt_trend_vol_scaled",
+    "n": 1,
+    "total": 2.95,
+    "mean": 2.95,
+    "wr": 1.0
+   }
+  },
+  "BOND | top3 exclusive": {
+   "status": "INSUFFICIENT_N",
+   "n_trades_class": 44,
+   "max_n_strategy": 7
+  },
+  "COMMODITY | top1 exclusive": {
+   "status": "INSUFFICIENT_N",
+   "n_trades_class": 12,
+   "max_n_strategy": 4,
+   "best_ungated": {
+    "strategy": "commodity_momentum",
+    "n": 4,
+    "total": 13.39,
+    "mean": 3.348,
+    "wr": 1.0
+   }
+  },
+  "COMMODITY | top3 exclusive": {
+   "status": "INSUFFICIENT_N",
+   "n_trades_class": 12,
+   "max_n_strategy": 4
+  },
+  "FUTURES | top1 exclusive": {
+   "status": "INSUFFICIENT_N",
+   "n_trades_class": 5,
+   "max_n_strategy": 5,
+   "best_ungated": {
+    "strategy": "futures_tsmom_winner",
+    "n": 5,
+    "total": -7.86,
+    "mean": -1.572,
+    "wr": 0.4
+   }
+  },
+  "FUTURES | top3 exclusive": {
+   "status": "INSUFFICIENT_N",
+   "n_trades_class": 5,
+   "max_n_strategy": 5
+  },
+  "MIX top1 all eligible classes": {
+   "buckets": [
+    "CRYPTO::momentum_breakout",
+    "EQUITY::donchian-stock-breakout",
+    "ETF::rs-breakout-scout",
+    "FOREX::london-breakout-scout"
+   ],
+   "n_buckets": 4,
+   "n_trades": 327,
+   "win_rate_pct": 49.54,
+   "profit_factor": 1.3105,
+   "mean_trade_pct": 0.6469,
+   "best_trade_pct": 19.489,
+   "worst_trade_pct": -22.5926,
+   "final_1000": 1514.55,
+   "final_5000": 7572.75,
+   "total_return_pct": 51.46,
+   "fixed_stake_1000": 1528.81,
+   "fixed_stake_5000": 7644.03,
+   "max_drawdown_pct": 56.03,
+   "sharpe_annualized": 0.9666,
+   "cagr_pct": 66.27,
+   "first_trade": "2026-02-26",
+   "last_trade": "2026-12-21",
+   "days": 298,
+   "month_end_1000": {
+    "2026-02-28": 998.96,
+    "2026-03-31": 1003.34,
+    "2026-04-30": 1262.57,
+    "2026-05-31": 1473.9,
+    "2026-06-30": 1369.98,
+    "2026-07-31": 1292.45,
+    "2026-08-31": 1645.09,
+    "2026-09-30": 2969.31,
+    "2026-10-31": 1786.77,
+    "2026-11-30": 1523.33,
+    "2026-12-31": 1514.55
+   },
+   "per_bucket": [
+    {
+     "asset_class": "CRYPTO",
+     "strategy": "momentum_breakout",
+     "n": 129,
+     "first": "2026-05-10 16:34:20+00:00",
+     "last": "2026-11-05 18:08:37+00:00",
+     "final_at_1000": 384.21,
+     "final_at_5000": 1921.05,
+     "return_pct": 53.6837,
+     "sum_pnl_pct": 81.0561
+    },
+    {
+     "asset_class": "EQUITY",
+     "strategy": "donchian-stock-breakout",
+     "n": 48,
+     "first": "2026-03-09 23:22:37+00:00",
+     "last": "2026-12-21 22:55:44+00:00",
+     "final_at_1000": 492.16,
+     "final_at_5000": 2460.79,
+     "return_pct": 96.8628,
+     "sum_pnl_pct": 84.8101
+    },
+    {
+     "asset_class": "ETF",
+     "strategy": "rs-breakout-scout",
+     "n": 86,
+     "first": "2026-02-26 14:52:19+00:00",
+     "last": "2026-12-10 14:33:19+00:00",
+     "final_at_1000": 401.39,
+     "final_at_5000": 2006.93,
+     "return_pct": 60.5547,
+     "sum_pnl_pct": 51.0128
+    },
+    {
+     "asset_class": "FOREX",
+     "strategy": "london-breakout-scout",
+     "n": 64,
+     "first": "2026-03-11 09:20:41+00:00",
+     "last": "2026-08-10 13:30:24+00:00",
+     "final_at_1000": 236.8,
+     "final_at_5000": 1183.99,
+     "return_pct": -5.281,
+     "sum_pnl_pct": -5.3568
+    }
+   ]
+  },
+  "MIX top3 all eligible classes": {
+   "buckets": [
+    "CRYPTO::momentum_breakout",
+    "CRYPTO::prediction_market_consensus",
+    "CRYPTO::bb-squeeze-breakout-scout",
+    "EQUITY::donchian-stock-breakout",
+    "EQUITY::vol-contraction-scout",
+    "EQUITY::Breakout Momentum",
+    "ETF::rs-breakout-scout",
+    "ETF::adx-trend-scout",
+    "ETF::rsi-divergence-scout",
+    "FOREX::london-breakout-scout",
+    "FOREX::Breakout Momentum",
+    "FOREX::forex_zscore_200d_fade"
+   ],
+   "n_buckets": 12,
+   "n_trades": 720,
+   "win_rate_pct": 48.61,
+   "profit_factor": 1.3038,
+   "mean_trade_pct": 0.4933,
+   "best_trade_pct": 19.489,
+   "worst_trade_pct": -22.5926,
+   "final_1000": 1309.51,
+   "final_5000": 6547.57,
+   "total_return_pct": 30.95,
+   "fixed_stake_1000": 1295.98,
+   "fixed_stake_5000": 6479.88,
+   "max_drawdown_pct": 35.4,
+   "sharpe_annualized": 0.9656,
+   "cagr_pct": 38.98,
+   "first_trade": "2026-02-26",
+   "last_trade": "2026-12-22",
+   "days": 299,
+   "month_end_1000": {
+    "2026-02-28": 999.65,
+    "2026-03-31": 1063.77,
+    "2026-04-30": 1142.35,
+    "2026-05-31": 1254.74,
+    "2026-06-30": 1204.52,
+    "2026-07-31": 1201.93,
+    "2026-08-31": 1333.87,
+    "2026-09-30": 1768.16,
+    "2026-10-31": 1343.74,
+    "2026-11-30": 1240.0,
+    "2026-12-31": 1309.51
+   },
+   "per_bucket": [
+    {
+     "asset_class": "CRYPTO",
+     "strategy": "momentum_breakout",
+     "n": 129,
+     "first": "2026-05-10 16:34:20+00:00",
+     "last": "2026-11-05 18:08:37+00:00",
+     "final_at_1000": 128.07,
+     "final_at_5000": 640.35,
+     "return_pct": 53.6837,
+     "sum_pnl_pct": 81.0561
+    },
+    {
+     "asset_class": "CRYPTO",
+     "strategy": "prediction_market_consensus",
+     "n": 79,
+     "first": "2026-12-14 20:59:35.458165+00:00",
+     "last": "2026-12-22 08:59:50.859760+00:00",
+     "final_at_1000": 147.78,
+     "final_at_5000": 738.88,
+     "return_pct": 77.331,
+     "sum_pnl_pct": 59.2973
+    },
+    {
+     "asset_class": "CRYPTO",
+     "strategy": "bb-squeeze-breakout-scout",
+     "n": 33,
+     "first": "2026-04-19 07:34:27+00:00",
+     "last": "2026-12-03 05:21:21+00:00",
+     "final_at_1000": 83.57,
+     "final_at_5000": 417.86,
+     "return_pct": 0.2867,
+     "sum_pnl_pct": 4.5672
+    },
+    {
+     "asset_class": "EQUITY",
+     "strategy": "donchian-stock-breakout",
+     "n": 48,
+     "first": "2026-03-09 23:22:37+00:00",
+     "last": "2026-12-21 22:55:44+00:00",
+     "final_at_1000": 164.05,
+     "final_at_5000": 820.26,
+     "return_pct": 96.8628,
+     "sum_pnl_pct": 84.8101
+    },
+    {
+     "asset_class": "EQUITY",
+     "strategy": "vol-contraction-scout",
+     "n": 70,
+     "first": "2026-03-17 14:31:33+00:00",
+     "last": "2026-12-21 18:13:39+00:00",
+     "final_at_1000": 130.16,
+     "final_at_5000": 650.82,
+     "return_pct": 56.1978,
+     "sum_pnl_pct": 56.194
+    },
+    {
+     "asset_class": "EQUITY",
+     "strategy": "Breakout Momentum",
+     "n": 38,
+     "first": "2026-03-19 20:16:51+00:00",
+     "last": "2026-05-11 04:20:09+00:00",
+     "final_at_1000": 131.97,
+     "final_at_5000": 659.85,
+     "return_pct": 58.3636,
+     "sum_pnl_pct": 49.69
+    },
+    {
+     "asset_class": "ETF",
+     "strategy": "rs-breakout-scout",
+     "n": 86,
+     "first": "2026-02-26 14:52:19+00:00",
+     "last": "2026-12-10 14:33:19+00:00",
+     "final_at_1000": 133.8,
+     "final_at_5000": 668.98,
+     "return_pct": 60.5547,
+     "sum_pnl_pct": 51.0128
+    },
+    {
+     "asset_class": "ETF",
+     "strategy": "adx-trend-scout",
+     "n": 46,
+     "first": "2026-04-15 14:37:40+00:00",
+     "last": "2026-12-08 16:40:46+00:00",
+     "final_at_1000": 93.88,
+     "final_at_5000": 469.4,
+     "return_pct": 12.6569,
+     "sum_pnl_pct": 12.5435
+    },
+    {
+     "asset_class": "ETF",
+     "strategy": "rsi-divergence-scout",
+     "n": 57,
+     "first": "2026-03-17 15:55:02+00:00",
+     "last": "2026-12-17 19:18:50+00:00",
+     "final_at_1000": 81.32,
+     "final_at_5000": 406.59,
+     "return_pct": -2.4181,
+     "sum_pnl_pct": 1.4636
+    },
+    {
+     "asset_class": "FOREX",
+     "strategy": "london-breakout-scout",
+     "n": 64,
+     "first": "2026-03-11 09:20:41+00:00",
+     "last": "2026-08-10 13:30:24+00:00",
+     "final_at_1000": 78.93,
+     "final_at_5000": 394.66,
+     "return_pct": -5.281,
+     "sum_pnl_pct": -5.3568
+    },
+    {
+     "asset_class": "FOREX",
+     "strategy": "Breakout Momentum",
+     "n": 37,
+     "first": "2026-03-20 04:07:19+00:00",
+     "last": "2026-05-11 04:20:09+00:00",
+     "final_at_1000": 70.15,
+     "final_at_5000": 350.74,
+     "return_pct": -15.8232,
+     "sum_pnl_pct": -16.91
+    },
+    {
+     "asset_class": "FOREX",
+     "strategy": "forex_zscore_200d_fade",
+     "n": 33,
+     "first": "2026-12-06 11:17:29.453709+00:00",
+     "last": "2026-12-22 16:25:24+00:00",
+     "final_at_1000": 65.83,
+     "final_at_5000": 329.17,
+     "return_pct": -20.9984,
+     "sum_pnl_pct": -23.1972
+    }
+   ]
+  },
+  "MIX top1 positive classes only": {
+   "buckets": [
+    "CRYPTO::momentum_breakout",
+    "EQUITY::donchian-stock-breakout",
+    "ETF::rs-breakout-scout"
+   ],
+   "n_buckets": 3,
+   "n_trades": 263,
+   "win_rate_pct": 52.09,
+   "profit_factor": 1.3263,
+   "mean_trade_pct": 0.8246,
+   "best_trade_pct": 19.489,
+   "worst_trade_pct": -22.5926,
+   "final_1000": 1703.67,
+   "final_5000": 8518.35,
+   "total_return_pct": 70.37,
+   "fixed_stake_1000": 1722.93,
+   "fixed_stake_5000": 8614.65,
+   "max_drawdown_pct": 60.24,
+   "sharpe_annualized": 1.0824,
+   "cagr_pct": 92.05,
+   "first_trade": "2026-02-26",
+   "last_trade": "2026-12-21",
+   "days": 298,
+   "month_end_1000": {
+    "2026-02-28": 998.61,
+    "2026-03-31": 1009.0,
+    "2026-04-30": 1354.64,
+    "2026-05-31": 1640.13,
+    "2026-06-30": 1507.96,
+    "2026-07-31": 1412.08,
+    "2026-08-31": 1877.72,
+    "2026-09-30": 3643.35,
+    "2026-10-31": 2066.63,
+    "2026-11-30": 1715.37,
+    "2026-12-31": 1703.67
+   },
+   "per_bucket": [
+    {
+     "asset_class": "CRYPTO",
+     "strategy": "momentum_breakout",
+     "n": 129,
+     "first": "2026-05-10 16:34:20+00:00",
+     "last": "2026-11-05 18:08:37+00:00",
+     "final_at_1000": 512.28,
+     "final_at_5000": 2561.4,
+     "return_pct": 53.6837,
+     "sum_pnl_pct": 81.0561
+    },
+    {
+     "asset_class": "EQUITY",
+     "strategy": "donchian-stock-breakout",
+     "n": 48,
+     "first": "2026-03-09 23:22:37+00:00",
+     "last": "2026-12-21 22:55:44+00:00",
+     "final_at_1000": 656.21,
+     "final_at_5000": 3281.05,
+     "return_pct": 96.8628,
+     "sum_pnl_pct": 84.8101
+    },
+    {
+     "asset_class": "ETF",
+     "strategy": "rs-breakout-scout",
+     "n": 86,
+     "first": "2026-02-26 14:52:19+00:00",
+     "last": "2026-12-10 14:33:19+00:00",
+     "final_at_1000": 535.18,
+     "final_at_5000": 2675.91,
+     "return_pct": 60.5547,
+     "sum_pnl_pct": 51.0128
+    }
+   ]
+  },
+  "MIX top3 positive classes only": {
+   "buckets": [
+    "CRYPTO::momentum_breakout",
+    "CRYPTO::prediction_market_consensus",
+    "CRYPTO::bb-squeeze-breakout-scout",
+    "EQUITY::donchian-stock-breakout",
+    "EQUITY::vol-contraction-scout",
+    "EQUITY::Breakout Momentum",
+    "ETF::rs-breakout-scout",
+    "ETF::adx-trend-scout",
+    "ETF::rsi-divergence-scout"
+   ],
+   "n_buckets": 9,
+   "n_trades": 586,
+   "win_rate_pct": 52.39,
+   "profit_factor": 1.3644,
+   "mean_trade_pct": 0.6837,
+   "best_trade_pct": 19.489,
+   "worst_trade_pct": -22.5926,
+   "final_1000": 1459.47,
+   "final_5000": 7297.33,
+   "total_return_pct": 45.95,
+   "fixed_stake_1000": 1445.15,
+   "fixed_stake_5000": 7225.75,
+   "max_drawdown_pct": 40.31,
+   "sharpe_annualized": 1.1364,
+   "cagr_pct": 58.89,
+   "first_trade": "2026-02-26",
+   "last_trade": "2026-12-22",
+   "days": 298,
+   "month_end_1000": {
+    "2026-02-28": 999.54,
+    "2026-03-31": 1107.26,
+    "2026-04-30": 1210.02,
+    "2026-05-31": 1359.98,
+    "2026-06-30": 1295.16,
+    "2026-07-31": 1294.2,
+    "2026-08-31": 1468.61,
+    "2026-09-30": 2047.67,
+    "2026-10-31": 1481.77,
+    "2026-11-30": 1343.44,
+    "2026-12-31": 1459.47
+   },
+   "per_bucket": [
+    {
+     "asset_class": "CRYPTO",
+     "strategy": "momentum_breakout",
+     "n": 129,
+     "first": "2026-05-10 16:34:20+00:00",
+     "last": "2026-11-05 18:08:37+00:00",
+     "final_at_1000": 170.76,
+     "final_at_5000": 853.8,
+     "return_pct": 53.6837,
+     "sum_pnl_pct": 81.0561
+    },
+    {
+     "asset_class": "CRYPTO",
+     "strategy": "prediction_market_consensus",
+     "n": 79,
+     "first": "2026-12-14 20:59:35.458165+00:00",
+     "last": "2026-12-22 08:59:50.859760+00:00",
+     "final_at_1000": 197.03,
+     "final_at_5000": 985.17,
+     "return_pct": 77.331,
+     "sum_pnl_pct": 59.2973
+    },
+    {
+     "asset_class": "CRYPTO",
+     "strategy": "bb-squeeze-breakout-scout",
+     "n": 33,
+     "first": "2026-04-19 07:34:27+00:00",
+     "last": "2026-12-03 05:21:21+00:00",
+     "final_at_1000": 111.43,
+     "final_at_5000": 557.15,
+     "return_pct": 0.2867,
+     "sum_pnl_pct": 4.5672
+    },
+    {
+     "asset_class": "EQUITY",
+     "strategy": "donchian-stock-breakout",
+     "n": 48,
+     "first": "2026-03-09 23:22:37+00:00",
+     "last": "2026-12-21 22:55:44+00:00",
+     "final_at_1000": 218.74,
+     "final_at_5000": 1093.68,
+     "return_pct": 96.8628,
+     "sum_pnl_pct": 84.8101
+    },
+    {
+     "asset_class": "EQUITY",
+     "strategy": "vol-contraction-scout",
+     "n": 70,
+     "first": "2026-03-17 14:31:33+00:00",
+     "last": "2026-12-21 18:13:39+00:00",
+     "final_at_1000": 173.55,
+     "final_at_5000": 867.77,
+     "return_pct": 56.1978,
+     "sum_pnl_pct": 56.194
+    },
+    {
+     "asset_class": "EQUITY",
+     "strategy": "Breakout Momentum",
+     "n": 38,
+     "first": "2026-03-19 20:16:51+00:00",
+     "last": "2026-05-11 04:20:09+00:00",
+     "final_at_1000": 175.96,
+     "final_at_5000": 879.8,
+     "return_pct": 58.3636,
+     "sum_pnl_pct": 49.69
+    },
+    {
+     "asset_class": "ETF",
+     "strategy": "rs-breakout-scout",
+     "n": 86,
+     "first": "2026-02-26 14:52:19+00:00",
+     "last": "2026-12-10 14:33:19+00:00",
+     "final_at_1000": 178.39,
+     "final_at_5000": 891.97,
+     "return_pct": 60.5547,
+     "sum_pnl_pct": 51.0128
+    },
+    {
+     "asset_class": "ETF",
+     "strategy": "adx-trend-scout",
+     "n": 46,
+     "first": "2026-04-15 14:37:40+00:00",
+     "last": "2026-12-08 16:40:46+00:00",
+     "final_at_1000": 125.17,
+     "final_at_5000": 625.87,
+     "return_pct": 12.6569,
+     "sum_pnl_pct": 12.5435
+    },
+    {
+     "asset_class": "ETF",
+     "strategy": "rsi-divergence-scout",
+     "n": 57,
+     "first": "2026-03-17 15:55:02+00:00",
+     "last": "2026-12-17 19:18:50+00:00",
+     "final_at_1000": 108.42,
+     "final_at_5000": 542.12,
+     "return_pct": -2.4181,
+     "sum_pnl_pct": 1.4636
+    }
+   ]
+  },
+  "BASELINE whole book (all 8,457 rows, sequential)": null,
+  "BASELINE whole book (all rows, sequential)": {
+   "n_trades": 8436,
+   "win_rate_pct": 40.0,
+   "profit_factor": 0.8352,
+   "final_1000": 0.0,
+   "final_5000": 0.0,
+   "total_return_pct": -100.0,
+   "max_drawdown_pct": 100.0,
+   "sharpe_annualized": 0.5022,
+   "first_trade": "2026-02-17",
+   "last_trade": "2026-12-22"
+  },
+  "BASELINE class only: CRYPTO": {
+   "n_trades": 6357,
+   "final_1000": 0.0,
+   "total_return_pct": -100.0
+  },
+  "BASELINE class only: EQUITY": {
+   "n_trades": 1121,
+   "final_1000": 0.01,
+   "total_return_pct": -100.0
+  },
+  "BASELINE class only: ETF": {
+   "n_trades": 619,
+   "final_1000": 484.91,
+   "total_return_pct": -51.51
+  },
+  "BASELINE class only: FOREX": {
+   "n_trades": 278,
+   "final_1000": 499.5,
+   "total_return_pct": -50.05
+  },
+  "BASELINE class only: BOND": {
+   "n_trades": 44,
+   "final_1000": 897.13,
+   "total_return_pct": -10.29
+  },
+  "BASELINE class only: COMMODITY": {
+   "n_trades": 12,
+   "final_1000": 971.13,
+   "total_return_pct": -2.89
+  },
+  "BASELINE class only: FUTURES": {
+   "n_trades": 5,
+   "final_1000": 916.94,
+   "total_return_pct": -8.31
+  }
+ },
+ "walk_forward": {
+  "train_end": "2026-10-01",
+  "train_rows": 4950,
+  "test_rows": 3486,
+  "ranking_train": [
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "momentum_breakout",
+    "n": 96,
+    "total": 232.1824,
+    "mean": 2.4185666666666665,
+    "wr": 0.6041666666666666,
+    "pf": 1.882520810369075,
+    "first": "2026-05-10T16:34:20+00:00",
+    "last": "2026-09-30T07:15:20+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "bollinger-squeeze",
+    "n": 49,
+    "total": 16.2157,
+    "mean": 0.33093265306122444,
+    "wr": 0.4897959183673469,
+    "pf": 1.1302108175906698,
+    "first": "2026-02-23T07:16:37+00:00",
+    "last": "2026-08-21T21:53:39+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "unknown",
+    "n": 107,
+    "total": -3.076700000000007,
+    "mean": -0.0287542056074767,
+    "wr": 0.4766355140186916,
+    "pf": 0.9900189292254591,
+    "first": "2026-03-02T05:19:01.005531+00:00",
+    "last": "2026-09-28T07:59:04.407817+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "stochrsi_macd_combo",
+    "n": 93,
+    "total": -95.2721,
+    "mean": -1.024431182795699,
+    "wr": 0.21505376344086022,
+    "pf": 0.3784363193437289,
+    "first": "2026-04-01T13:14:03+00:00",
+    "last": "2026-09-26T12:32:58+00:00"
+   },
+   {
+    "asset_class": "CRYPTO",
+    "strategy": "luxalgo_confluence",
+    "n": 2816,
+    "total": -572.7342,
+    "mean": -0.20338572443181818,
+    "wr": 0.4140625,
+    "pf": 0.8622111421393529,
+    "first": "2026-05-27T03:48:27.051015+00:00",
+    "last": "2026-09-30T22:34:43.087510+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "donchian-stock-breakout",
+    "n": 37,
+    "total": 84.50650000000002,
+    "mean": 2.28395945945946,
+    "wr": 0.5945945945945946,
+    "pf": 1.8307536076018431,
+    "first": "2026-03-09T23:22:37+00:00",
+    "last": "2026-09-28T15:20:57+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "Breakout Momentum",
+    "n": 38,
+    "total": 49.69,
+    "mean": 1.3076315789473683,
+    "wr": 0.6578947368421053,
+    "pf": 2.0395397489539753,
+    "first": "2026-03-19T20:16:51+00:00",
+    "last": "2026-05-11T04:20:09+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "rs-breakout-scout",
+    "n": 44,
+    "total": 46.296800000000005,
+    "mean": 1.0522,
+    "wr": 0.5227272727272727,
+    "pf": 1.7967892166142896,
+    "first": "2026-03-12T15:24:50+00:00",
+    "last": "2026-09-28T13:41:35+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "vol-contraction-scout",
+    "n": 52,
+    "total": 42.84909999999999,
+    "mean": 0.8240211538461537,
+    "wr": 0.4423076923076923,
+    "pf": 1.3763777383482951,
+    "first": "2026-03-17T14:31:33+00:00",
+    "last": "2026-09-21T13:37:34+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "Bollinger MR",
+    "n": 57,
+    "total": 28.18,
+    "mean": 0.4943859649122807,
+    "wr": 0.45614035087719296,
+    "pf": 1.3661642411642412,
+    "first": "2026-02-21T06:53:04+00:00",
+    "last": "2026-05-06T04:18:41+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "momentum-factor",
+    "n": 45,
+    "total": 24.4118,
+    "mean": 0.5424844444444444,
+    "wr": 0.5111111111111111,
+    "pf": 1.3204682876624207,
+    "first": "2026-03-13T18:17:19+00:00",
+    "last": "2026-09-25T15:09:09+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "macd-hidden-div-scout",
+    "n": 34,
+    "total": 6.441299999999998,
+    "mean": 0.18944999999999995,
+    "wr": 0.4411764705882353,
+    "pf": 1.110478219258436,
+    "first": "2026-03-09T23:22:37+00:00",
+    "last": "2026-09-28T13:41:35+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "adx-trend-scout",
+    "n": 42,
+    "total": -3.7800000000000034,
+    "mean": -0.09000000000000008,
+    "wr": 0.42857142857142855,
+    "pf": 0.9637457367671939,
+    "first": "2026-03-24T14:51:06+00:00",
+    "last": "2026-09-29T13:41:37+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "Classic Momentum",
+    "n": 46,
+    "total": -16.190000000000005,
+    "mean": -0.35195652173913056,
+    "wr": 0.41304347826086957,
+    "pf": 0.8459269128283213,
+    "first": "2026-02-17T20:13:13+00:00",
+    "last": "2026-05-22T04:24:10+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "quality-minus-junk",
+    "n": 47,
+    "total": -18.352999999999998,
+    "mean": -0.3904893617021276,
+    "wr": 0.5106382978723404,
+    "pf": 0.7287270287088482,
+    "first": "2026-02-21T07:08:50+00:00",
+    "last": "2026-09-29T14:27:55+00:00"
+   },
+   {
+    "asset_class": "EQUITY",
+    "strategy": "stoch-rsi-scout",
+    "n": 37,
+    "total": -23.0419,
+    "mean": -0.622754054054054,
+    "wr": 0.4594594594594595,
+    "pf": 0.6737134409348244,
+    "first": "2026-03-12T13:45:48+00:00",
+    "last": "2026-09-29T16:07:57+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "rs-breakout-scout",
+    "n": 62,
+    "total": 35.1706,
+    "mean": 0.5672677419354839,
+    "wr": 0.5483870967741935,
+    "pf": 1.538771921224525,
+    "first": "2026-02-26T14:52:19+00:00",
+    "last": "2026-09-28T14:48:15+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "adx-trend-scout",
+    "n": 35,
+    "total": 11.9879,
+    "mean": 0.3425114285714286,
+    "wr": 0.5428571428571428,
+    "pf": 1.6346195586000987,
+    "first": "2026-04-15T14:37:40+00:00",
+    "last": "2026-09-09T13:36:56+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "rsi-divergence-scout",
+    "n": 37,
+    "total": 7.7368,
+    "mean": 0.2091027027027027,
+    "wr": 0.4594594594594595,
+    "pf": 1.130343075481997,
+    "first": "2026-03-17T15:55:02+00:00",
+    "last": "2026-09-17T13:37:02+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "intermarket-flow-scout",
+    "n": 86,
+    "total": 5.5794000000000015,
+    "mean": 0.06487674418604653,
+    "wr": 0.47674418604651164,
+    "pf": 1.0568272327457837,
+    "first": "2026-03-12T13:45:48+00:00",
+    "last": "2026-09-28T14:48:15+00:00"
+   },
+   {
+    "asset_class": "ETF",
+    "strategy": "quality-minus-junk",
+    "n": 35,
+    "total": -0.4745000000000008,
+    "mean": -0.01355714285714288,
+    "wr": 0.37142857142857144,
+    "pf": 0.9871007554689263,
+    "first": "2026-02-26T14:52:19+00:00",
+    "last": "2026-09-29T18:21:29+00:00"
+   },
+   {
+    "asset_class": "FOREX",
+    "strategy": "london-breakout-scout",
+    "n": 64,
+    "total": -5.3568,
+    "mean": -0.0837,
+    "wr": 0.390625,
+    "pf": 0.6741070613786936,
+    "first": "2026-03-11T09:20:41+00:00",
+    "last": "2026-08-10T13:30:24+00:00"
+   },
+   {
+    "asset_class": "FOREX",
+    "strategy": "Breakout Momentum",
+    "n": 37,
+    "total": -16.91,
+    "mean": -0.457027027027027,
+    "wr": 0.40540540540540543,
+    "pf": 0.39585566273669176,
+    "first": "2026-03-20T04:07:19+00:00",
+    "last": "2026-05-11T04:20:09+00:00"
+   }
+  ],
+  "selection_top1": {
+   "CRYPTO": [
+    "momentum_breakout"
+   ],
+   "EQUITY": [
+    "donchian-stock-breakout"
+   ],
+   "ETF": [
+    "rs-breakout-scout"
+   ],
+   "FOREX": [
+    "london-breakout-scout"
+   ]
+  },
+  "selection_top3": {
+   "CRYPTO": [
+    "momentum_breakout",
+    "bollinger-squeeze",
+    "unknown"
+   ],
+   "EQUITY": [
+    "donchian-stock-breakout",
+    "Breakout Momentum",
+    "rs-breakout-scout"
+   ],
+   "ETF": [
+    "rs-breakout-scout",
+    "adx-trend-scout",
+    "rsi-divergence-scout"
+   ],
+   "FOREX": [
+    "london-breakout-scout",
+    "Breakout Momentum"
+   ]
+  },
+  "scenarios": {
+   "WF CRYPTO | top1": {
+    "buckets": [
+     "CRYPTO::momentum_breakout"
+    ],
+    "n_buckets": 1,
+    "n_trades": 33,
+    "win_rate_pct": 12.12,
+    "profit_factor": 0.1989,
+    "mean_trade_pct": -4.5796,
+    "best_trade_pct": 11.2046,
+    "worst_trade_pct": -7.2038,
+    "final_1000": 203.44,
+    "final_5000": 1017.21,
+    "total_return_pct": -79.66,
+    "fixed_stake_1000": -511.26,
+    "fixed_stake_5000": -2556.31,
+    "max_drawdown_pct": 81.49,
+    "sharpe_annualized": -7.0746,
+    "cagr_pct": -100.0,
+    "first_trade": "2026-10-02",
+    "last_trade": "2026-11-05",
+    "days": 34,
+    "month_end_1000": {
+     "2026-10-31": 341.56,
+     "2026-11-30": 203.44
+    },
+    "per_bucket": [
+     {
+      "asset_class": "CRYPTO",
+      "strategy": "momentum_breakout",
+      "n": 33,
+      "first": "2026-10-02 17:53:08+00:00",
+      "last": "2026-11-05 18:08:37+00:00",
+      "final_at_1000": 203.44,
+      "final_at_5000": 1017.21,
+      "return_pct": -79.6558,
+      "sum_pnl_pct": -151.1263
+     }
+    ]
+   },
+   "WF CRYPTO | top3": {
+    "buckets": [
+     "CRYPTO::momentum_breakout",
+     "CRYPTO::bollinger-squeeze",
+     "CRYPTO::unknown"
+    ],
+    "n_buckets": 3,
+    "n_trades": 205,
+    "win_rate_pct": 17.07,
+    "profit_factor": 0.3296,
+    "mean_trade_pct": -1.8746,
+    "best_trade_pct": 14.6521,
+    "worst_trade_pct": -12.4493,
+    "final_1000": 378.92,
+    "final_5000": 1894.62,
+    "total_return_pct": -62.11,
+    "fixed_stake_1000": -280.99,
+    "fixed_stake_5000": -1404.93,
+    "max_drawdown_pct": 63.32,
+    "sharpe_annualized": -4.7467,
+    "cagr_pct": -98.81,
+    "first_trade": "2026-10-02",
+    "last_trade": "2026-12-22",
+    "days": 80,
+    "month_end_1000": {
+     "2026-10-31": 691.5,
+     "2026-11-30": 537.71,
+     "2026-12-31": 378.92
+    },
+    "per_bucket": [
+     {
+      "asset_class": "CRYPTO",
+      "strategy": "momentum_breakout",
+      "n": 33,
+      "first": "2026-10-02 17:53:08+00:00",
+      "last": "2026-11-05 18:08:37+00:00",
+      "final_at_1000": 67.81,
+      "final_at_5000": 339.07,
+      "return_pct": -79.6558,
+      "sum_pnl_pct": -151.1263
+     },
+     {
+      "asset_class": "CRYPTO",
+      "strategy": "bollinger-squeeze",
+      "n": 3,
+      "first": "2026-11-14 02:33:17+00:00",
+      "last": "2026-12-03 06:15:01+00:00",
+      "final_at_1000": 277.26,
+      "final_at_5000": 1386.31,
+      "return_pct": -16.8215,
+      "sum_pnl_pct": -17.8587
+     },
+     {
+      "asset_class": "CRYPTO",
+      "strategy": "unknown",
+      "n": 169,
+      "first": "2026-10-07 02:28:14.922787+00:00",
+      "last": "2026-12-22 16:25:24+00:00",
+      "final_at_1000": 33.85,
+      "final_at_5000": 169.24,
+      "return_pct": -89.8453,
+      "sum_pnl_pct": -215.3111
+     }
+    ]
+   },
+   "WF EQUITY | top1": {
+    "buckets": [
+     "EQUITY::donchian-stock-breakout"
+    ],
+    "n_buckets": 1,
+    "n_trades": 11,
+    "win_rate_pct": 45.45,
+    "profit_factor": 1.0107,
+    "mean_trade_pct": 0.0276,
+    "best_trade_pct": 8.7416,
+    "worst_trade_pct": -6.5773,
+    "final_1000": 985.67,
+    "final_5000": 4928.33,
+    "total_return_pct": -1.43,
+    "fixed_stake_1000": 1003.04,
+    "fixed_stake_5000": 5015.18,
+    "max_drawdown_pct": 15.82,
+    "sharpe_annualized": 0.0666,
+    "cagr_pct": -7.46,
+    "first_trade": "2026-10-14",
+    "last_trade": "2026-12-21",
+    "days": 68,
+    "month_end_1000": {
+     "2026-10-31": 1030.22,
+     "2026-11-30": 993.78,
+     "2026-12-31": 985.67
+    },
+    "per_bucket": [
+     {
+      "asset_class": "EQUITY",
+      "strategy": "donchian-stock-breakout",
+      "n": 11,
+      "first": "2026-10-14 15:09:09+00:00",
+      "last": "2026-12-21 22:55:44+00:00",
+      "final_at_1000": 985.67,
+      "final_at_5000": 4928.33,
+      "return_pct": -1.4334,
+      "sum_pnl_pct": 0.3036
+     }
+    ]
+   },
+   "WF EQUITY | top3": {
+    "buckets": [
+     "EQUITY::donchian-stock-breakout",
+     "EQUITY::Breakout Momentum",
+     "EQUITY::rs-breakout-scout"
+    ],
+    "n_buckets": 3,
+    "n_trades": 22,
+    "win_rate_pct": 36.36,
+    "profit_factor": 0.7684,
+    "mean_trade_pct": -0.5487,
+    "best_trade_pct": 8.7416,
+    "worst_trade_pct": -6.5773,
+    "final_1000": 954.69,
+    "final_5000": 4773.44,
+    "total_return_pct": -4.53,
+    "fixed_stake_1000": 959.76,
+    "fixed_stake_5000": 4798.82,
+    "max_drawdown_pct": 7.87,
+    "sharpe_annualized": -1.0946,
+    "cagr_pct": -22.03,
+    "first_trade": "2026-10-14",
+    "last_trade": "2026-12-21",
+    "days": 68,
+    "month_end_1000": {
+     "2026-10-31": 992.91,
+     "2026-11-30": 957.39,
+     "2026-12-31": 954.69
+    },
+    "per_bucket": [
+     {
+      "asset_class": "EQUITY",
+      "strategy": "donchian-stock-breakout",
+      "n": 11,
+      "first": "2026-10-14 15:09:09+00:00",
+      "last": "2026-12-21 22:55:44+00:00",
+      "final_at_1000": 328.56,
+      "final_at_5000": 1642.78,
+      "return_pct": -1.4334,
+      "sum_pnl_pct": 0.3036
+     },
+     {
+      "asset_class": "EQUITY",
+      "strategy": "Breakout Momentum",
+      "n": 0,
+      "final_at_1000": 333.33,
+      "final_at_5000": 1666.67,
+      "return_pct": 0.0,
+      "sum_pnl_pct": 0.0
+     },
+     {
+      "asset_class": "EQUITY",
+      "strategy": "rs-breakout-scout",
+      "n": 11,
+      "first": "2026-10-16 18:46:02+00:00",
+      "last": "2026-11-27 15:53:05+00:00",
+      "final_at_1000": 292.8,
+      "final_at_5000": 1463.99,
+      "return_pct": -12.1604,
+      "sum_pnl_pct": -12.3746
+     }
+    ]
+   },
+   "WF ETF | top1": {
+    "buckets": [
+     "ETF::rs-breakout-scout"
+    ],
+    "n_buckets": 1,
+    "n_trades": 24,
+    "win_rate_pct": 58.33,
+    "profit_factor": 1.9054,
+    "mean_trade_pct": 0.6601,
+    "best_trade_pct": 4.1236,
+    "worst_trade_pct": -2.4567,
+    "final_1000": 1164.61,
+    "final_5000": 5823.04,
+    "total_return_pct": 16.46,
+    "fixed_stake_1000": 1158.42,
+    "fixed_stake_5000": 5792.11,
+    "max_drawdown_pct": 7.99,
+    "sharpe_annualized": 2.6697,
+    "cagr_pct": 123.91,
+    "first_trade": "2026-10-02",
+    "last_trade": "2026-12-10",
+    "days": 69,
+    "month_end_1000": {
+     "2026-10-31": 1133.07,
+     "2026-11-30": 1178.31,
+     "2026-12-31": 1164.61
+    },
+    "per_bucket": [
+     {
+      "asset_class": "ETF",
+      "strategy": "rs-breakout-scout",
+      "n": 24,
+      "first": "2026-10-02 14:07:33+00:00",
+      "last": "2026-12-10 14:33:19+00:00",
+      "final_at_1000": 1164.61,
+      "final_at_5000": 5823.04,
+      "return_pct": 16.4608,
+      "sum_pnl_pct": 15.8422
+     }
+    ]
+   },
+   "WF ETF | top3": {
+    "buckets": [
+     "ETF::rs-breakout-scout",
+     "ETF::adx-trend-scout",
+     "ETF::rsi-divergence-scout"
+    ],
+    "n_buckets": 3,
+    "n_trades": 55,
+    "win_rate_pct": 45.45,
+    "profit_factor": 1.1765,
+    "mean_trade_pct": 0.1841,
+    "best_trade_pct": 8.0715,
+    "worst_trade_pct": -4.7679,
+    "final_1000": 1032.52,
+    "final_5000": 5162.6,
+    "total_return_pct": 3.25,
+    "fixed_stake_1000": 1033.75,
+    "fixed_stake_5000": 5168.74,
+    "max_drawdown_pct": 6.26,
+    "sharpe_annualized": 0.9225,
+    "cagr_pct": 16.61,
+    "first_trade": "2026-10-02",
+    "last_trade": "2026-12-17",
+    "days": 76,
+    "month_end_1000": {
+     "2026-10-31": 993.1,
+     "2026-11-30": 1014.6,
+     "2026-12-31": 1032.52
+    },
+    "per_bucket": [
+     {
+      "asset_class": "ETF",
+      "strategy": "rs-breakout-scout",
+      "n": 24,
+      "first": "2026-10-02 14:07:33+00:00",
+      "last": "2026-12-10 14:33:19+00:00",
+      "final_at_1000": 388.2,
+      "final_at_5000": 1941.01,
+      "return_pct": 16.4608,
+      "sum_pnl_pct": 15.8422
+     },
+     {
+      "asset_class": "ETF",
+      "strategy": "adx-trend-scout",
+      "n": 11,
+      "first": "2026-10-22 14:10:07+00:00",
+      "last": "2026-12-08 16:40:46+00:00",
+      "final_at_1000": 334.57,
+      "final_at_5000": 1672.83,
+      "return_pct": 0.3701,
+      "sum_pnl_pct": 0.5556
+     },
+     {
+      "asset_class": "ETF",
+      "strategy": "rsi-divergence-scout",
+      "n": 20,
+      "first": "2026-10-02 14:07:33+00:00",
+      "last": "2026-12-17 19:18:50+00:00",
+      "final_at_1000": 309.75,
+      "final_at_5000": 1548.75,
+      "return_pct": -7.0747,
+      "sum_pnl_pct": -6.2732
+     }
+    ]
+   },
+   "WF FOREX | top1": {
+    "status": "NO_TRADES_IN_WINDOW",
+    "n_buckets": 1,
+    "buckets": [
+     "FOREX::london-breakout-scout"
+    ],
+    "n_trades": 0,
+    "final_1000": 1000.0,
+    "final_5000": 5000.0,
+    "total_return_pct": 0.0,
+    "max_drawdown_pct": 0.0,
+    "sharpe_annualized": null,
+    "per_bucket": [
+     {
+      "asset_class": "FOREX",
+      "strategy": "london-breakout-scout",
+      "n": 0,
+      "final_at_1000": 1000.0,
+      "final_at_5000": 5000.0,
+      "return_pct": 0.0,
+      "sum_pnl_pct": 0.0
+     }
+    ]
+   },
+   "WF FOREX | top3": {
+    "status": "NO_TRADES_IN_WINDOW",
+    "n_buckets": 2,
+    "buckets": [
+     "FOREX::london-breakout-scout",
+     "FOREX::Breakout Momentum"
+    ],
+    "n_trades": 0,
+    "final_1000": 1000.0,
+    "final_5000": 5000.0,
+    "total_return_pct": 0.0,
+    "max_drawdown_pct": 0.0,
+    "sharpe_annualized": null,
+    "per_bucket": [
+     {
+      "asset_class": "FOREX",
+      "strategy": "london-breakout-scout",
+      "n": 0,
+      "final_at_1000": 500.0,
+      "final_at_5000": 2500.0,
+      "return_pct": 0.0,
+      "sum_pnl_pct": 0.0
+     },
+     {
+      "asset_class": "FOREX",
+      "strategy": "Breakout Momentum",
+      "n": 0,
+      "final_at_1000": 500.0,
+      "final_at_5000": 2500.0,
+      "return_pct": 0.0,
+      "sum_pnl_pct": 0.0
+     }
+    ]
+   },
+   "WF MIX top1 (train classes)": {
+    "buckets": [
+     "CRYPTO::momentum_breakout",
+     "EQUITY::donchian-stock-breakout",
+     "ETF::rs-breakout-scout",
+     "FOREX::london-breakout-scout"
+    ],
+    "n_buckets": 4,
+    "n_trades": 68,
+    "win_rate_pct": 33.82,
+    "profit_factor": 0.4247,
+    "mean_trade_pct": -1.985,
+    "best_trade_pct": 11.2046,
+    "worst_trade_pct": -7.2038,
+    "final_1000": 838.43,
+    "final_5000": 4192.14,
+    "total_return_pct": -16.16,
+    "fixed_stake_1000": 662.55,
+    "fixed_stake_5000": 3312.74,
+    "max_drawdown_pct": 21.29,
+    "sharpe_annualized": -2.2965,
+    "cagr_pct": -55.25,
+    "first_trade": "2026-10-02",
+    "last_trade": "2026-12-21",
+    "days": 80,
+    "month_end_1000": {
+     "2026-10-31": 876.21,
+     "2026-11-30": 843.88,
+     "2026-12-31": 838.43
+    },
+    "per_bucket": [
+     {
+      "asset_class": "CRYPTO",
+      "strategy": "momentum_breakout",
+      "n": 33,
+      "first": "2026-10-02 17:53:08+00:00",
+      "last": "2026-11-05 18:08:37+00:00",
+      "final_at_1000": 50.86,
+      "final_at_5000": 254.3,
+      "return_pct": -79.6558,
+      "sum_pnl_pct": -151.1263
+     },
+     {
+      "asset_class": "EQUITY",
+      "strategy": "donchian-stock-breakout",
+      "n": 11,
+      "first": "2026-10-14 15:09:09+00:00",
+      "last": "2026-12-21 22:55:44+00:00",
+      "final_at_1000": 246.42,
+      "final_at_5000": 1232.08,
+      "return_pct": -1.4334,
+      "sum_pnl_pct": 0.3036
+     },
+     {
+      "asset_class": "ETF",
+      "strategy": "rs-breakout-scout",
+      "n": 24,
+      "first": "2026-10-02 14:07:33+00:00",
+      "last": "2026-12-10 14:33:19+00:00",
+      "final_at_1000": 291.15,
+      "final_at_5000": 1455.76,
+      "return_pct": 16.4608,
+      "sum_pnl_pct": 15.8422
+     },
+     {
+      "asset_class": "FOREX",
+      "strategy": "london-breakout-scout",
+      "n": 0,
+      "final_at_1000": 250.0,
+      "final_at_5000": 1250.0,
+      "return_pct": 0.0,
+      "sum_pnl_pct": 0.0
+     }
+    ]
+   },
+   "WF MIX top3 (train classes)": {
+    "buckets": [
+     "CRYPTO::momentum_breakout",
+     "CRYPTO::bollinger-squeeze",
+     "CRYPTO::unknown",
+     "EQUITY::donchian-stock-breakout",
+     "EQUITY::Breakout Momentum",
+     "EQUITY::rs-breakout-scout",
+     "ETF::rs-breakout-scout",
+     "ETF::adx-trend-scout",
+     "ETF::rsi-divergence-scout",
+     "FOREX::london-breakout-scout",
+     "FOREX::Breakout Momentum"
+    ],
+    "n_buckets": 11,
+    "n_trades": 282,
+    "win_rate_pct": 24.11,
+    "profit_factor": 0.4342,
+    "mean_trade_pct": -1.3697,
+    "best_trade_pct": 14.6521,
+    "worst_trade_pct": -12.4493,
+    "final_1000": 827.13,
+    "final_5000": 4135.64,
+    "total_return_pct": -17.29,
+    "fixed_stake_1000": 648.87,
+    "fixed_stake_5000": 3244.35,
+    "max_drawdown_pct": 18.71,
+    "sharpe_annualized": -4.3046,
+    "cagr_pct": -57.48,
+    "first_trade": "2026-10-02",
+    "last_trade": "2026-12-22",
+    "days": 81,
+    "month_end_1000": {
+     "2026-10-31": 912.05,
+     "2026-11-30": 866.28,
+     "2026-12-31": 827.13
+    },
+    "per_bucket": [
+     {
+      "asset_class": "CRYPTO",
+      "strategy": "momentum_breakout",
+      "n": 33,
+      "first": "2026-10-02 17:53:08+00:00",
+      "last": "2026-11-05 18:08:37+00:00",
+      "final_at_1000": 18.49,
+      "final_at_5000": 92.47,
+      "return_pct": -79.6558,
+      "sum_pnl_pct": -151.1263
+     },
+     {
+      "asset_class": "CRYPTO",
+      "strategy": "bollinger-squeeze",
+      "n": 3,
+      "first": "2026-11-14 02:33:17+00:00",
+      "last": "2026-12-03 06:15:01+00:00",
+      "final_at_1000": 75.62,
+      "final_at_5000": 378.08,
+      "return_pct": -16.8215,
+      "sum_pnl_pct": -17.8587
+     },
+     {
+      "asset_class": "CRYPTO",
+      "strategy": "unknown",
+      "n": 169,
+      "first": "2026-10-07 02:28:14.922787+00:00",
+      "last": "2026-12-22 16:25:24+00:00",
+      "final_at_1000": 9.23,
+      "final_at_5000": 46.16,
+      "return_pct": -89.8453,
+      "sum_pnl_pct": -215.3111
+     },
+     {
+      "asset_class": "EQUITY",
+      "strategy": "donchian-stock-breakout",
+      "n": 11,
+      "first": "2026-10-14 15:09:09+00:00",
+      "last": "2026-12-21 22:55:44+00:00",
+      "final_at_1000": 89.61,
+      "final_at_5000": 448.03,
+      "return_pct": -1.4334,
+      "sum_pnl_pct": 0.3036
+     },
+     {
+      "asset_class": "EQUITY",
+      "strategy": "Breakout Momentum",
+      "n": 0,
+      "final_at_1000": 90.91,
+      "final_at_5000": 454.55,
+      "return_pct": 0.0,
+      "sum_pnl_pct": 0.0
+     },
+     {
+      "asset_class": "EQUITY",
+      "strategy": "rs-breakout-scout",
+      "n": 11,
+      "first": "2026-10-16 18:46:02+00:00",
+      "last": "2026-11-27 15:53:05+00:00",
+      "final_at_1000": 79.85,
+      "final_at_5000": 399.27,
+      "return_pct": -12.1604,
+      "sum_pnl_pct": -12.3746
+     },
+     {
+      "asset_class": "ETF",
+      "strategy": "rs-breakout-scout",
+      "n": 24,
+      "first": "2026-10-02 14:07:33+00:00",
+      "last": "2026-12-10 14:33:19+00:00",
+      "final_at_1000": 105.87,
+      "final_at_5000": 529.37,
+      "return_pct": 16.4608,
+      "sum_pnl_pct": 15.8422
+     },
+     {
+      "asset_class": "ETF",
+      "strategy": "adx-trend-scout",
+      "n": 11,
+      "first": "2026-10-22 14:10:07+00:00",
+      "last": "2026-12-08 16:40:46+00:00",
+      "final_at_1000": 91.25,
+      "final_at_5000": 456.23,
+      "return_pct": 0.3701,
+      "sum_pnl_pct": 0.5556
+     },
+     {
+      "asset_class": "ETF",
+      "strategy": "rsi-divergence-scout",
+      "n": 20,
+      "first": "2026-10-02 14:07:33+00:00",
+      "last": "2026-12-17 19:18:50+00:00",
+      "final_at_1000": 84.48,
+      "final_at_5000": 422.39,
+      "return_pct": -7.0747,
+      "sum_pnl_pct": -6.2732
+     },
+     {
+      "asset_class": "FOREX",
+      "strategy": "london-breakout-scout",
+      "n": 0,
+      "final_at_1000": 90.91,
+      "final_at_5000": 454.55,
+      "return_pct": 0.0,
+      "sum_pnl_pct": 0.0
+     },
+     {
+      "asset_class": "FOREX",
+      "strategy": "Breakout Momentum",
+      "n": 0,
+      "final_at_1000": 90.91,
+      "final_at_5000": 454.55,
+      "return_pct": 0.0,
+      "sum_pnl_pct": 0.0
+     }
+    ]
+   }
+  }
+ },
+ "selection": {
+  "top1_sanitized": {
+   "CRYPTO": [
+    "momentum_breakout"
+   ],
+   "EQUITY": [
+    "donchian-stock-breakout"
+   ],
+   "ETF": [
+    "rs-breakout-scout"
+   ],
+   "FOREX": [
+    "london-breakout-scout"
+   ]
+  },
+  "top3_sanitized": {
+   "CRYPTO": [
+    "momentum_breakout",
+    "prediction_market_consensus",
+    "bb-squeeze-breakout-scout"
+   ],
+   "EQUITY": [
+    "donchian-stock-breakout",
+    "vol-contraction-scout",
+    "Breakout Momentum"
+   ],
+   "ETF": [
+    "rs-breakout-scout",
+    "adx-trend-scout",
+    "rsi-divergence-scout"
+   ],
+   "FOREX": [
+    "london-breakout-scout",
+    "Breakout Momentum",
+    "forex_zscore_200d_fade"
+   ]
+  },
+  "top1_raw": {
+   "CRYPTO": [
+    "momentum_breakout"
+   ],
+   "EQUITY": [
+    "donchian-stock-breakout"
+   ],
+   "ETF": [
+    "rs-breakout-scout"
+   ],
+   "FOREX": [
+    "london-breakout-scout"
+   ]
+  },
+  "top3_raw": {
+   "CRYPTO": [
+    "momentum_breakout",
+    "prediction_market_consensus",
+    "bb-squeeze-breakout-scout"
+   ],
+   "EQUITY": [
+    "donchian-stock-breakout",
+    "vol-contraction-scout",
+    "Breakout Momentum"
+   ],
+   "ETF": [
+    "rs-breakout-scout",
+    "adx-trend-scout",
+    "rsi-divergence-scout"
+   ],
+   "FOREX": [
+    "london-breakout-scout",
+    "Breakout Momentum",
+    "forex_zscore_200d_fade"
+   ]
+  }
+ },
+ "sensitivity_top1_by_mean": {
+  "CRYPTO": [
+   "momentum_breakout"
+  ],
+  "EQUITY": [
+   "donchian-stock-breakout"
+  ],
+  "ETF": [
+   "rs-breakout-scout"
+  ],
+  "FOREX": [
+   "london-breakout-scout"
+  ]
+ },
+ "sensitivity_top3_by_mean": {
+  "CRYPTO": [
+   "momentum_breakout",
+   "prediction_market_consensus",
+   "bb-squeeze-breakout-scout"
+  ],
+  "EQUITY": [
+   "donchian-stock-breakout",
+   "vol-contraction-scout",
+   "Breakout Momentum"
+  ],
+  "ETF": [
+   "rs-breakout-scout",
+   "adx-trend-scout",
+   "rsi-divergence-scout"
+  ],
+  "FOREX": [
+   "london-breakout-scout",
+   "Breakout Momentum",
+   "forex_zscore_200d_fade"
+  ]
+ }
+}

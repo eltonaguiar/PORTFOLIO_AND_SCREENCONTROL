@@ -32,6 +32,7 @@ here cover both, plus the data-evidence rules that make either one honest.
 | [`DATA_EVIDENCE_RULES.md`](DATA_EVIDENCE_RULES.md) | Mandatory provenance for every series and every backtest report; `observed` / `derived` / `assumed` labelling; multiple-testing discipline |
 | [`PAPER_TRADING_AND_MONITORING.md`](PAPER_TRADING_AND_MONITORING.md) | The audit loop between backtest and money: fill model assumptions, TP/SL sequencing, event log schema, latency/slippage metrics, a scheduler that is actually suitable, kill switches |
 | [`CAPITAL_ALLOCATION.md`](CAPITAL_ALLOCATION.md) | How to allocate real money given the audit surface's own verdicts — three tiers by horizon, the forward-gate funding rule, and the live selection-alpha table that says picks lost to holding in every class |
+| [`top_strategies_2026-12-22/REPORT.md`](top_strategies_2026-12-22/REPORT.md) | **Top strategies per asset class: what $1,000 / $5,000 would be worth (2026-12-22)** — top-1 vs top-3 per class and mixed, exclusive vs mix, from the audit3 canonical closed-pick ledger (`resolved_closed_picks_net.json`, 8,457 rows, net of costs): final value, max drawdown, Sharpe, CAGR, walk-forward OOS check, plus the 21 price-corrupted rows that inflate CRYPTO's headline PF (1.12 → 0.86). Script, input snapshot and `results.json` are in the same folder |
 
 ## Recommendation in one paragraph
 
