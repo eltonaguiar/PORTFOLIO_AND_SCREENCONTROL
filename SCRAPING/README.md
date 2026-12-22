@@ -16,6 +16,7 @@ Akamai wall are recorded as failures, not quietly dropped — the failures are t
 | `SEMIFINALS/` | Compiled shortlist: candidates that passed a first probe, with trade-offs |
 | `FINALS/` | **Endorsed solutions** — the ones that returned real data, plus runnable scripts |
 | `ANTIGRAVITY_KIT_2026-11-24/` | **Anti-bot bake-off** — which technique defeats which block (plain curl vs `curl_cffi` TLS vs Playwright headful vs nodriver vs patchright), measured on six retail targets. See `LESSONS.md` §15 |
+| `WEBCHAT_TO_API_2026-12-22T1820Z.md` | **Webchat → API access research (2026-12-22)** — live test of browser-only AI chat sites (DeepSeek, Qwen, MiMo, Inception, duck.ai) against browser automation, direct HTTP replay, api-anything, reverse-api-engineer, browse2api, web2api, crawl4ai, firecrawl-local |
 
 ## The one-paragraph verdict
 
